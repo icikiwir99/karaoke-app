@@ -180,7 +180,7 @@
                                     </label>
                                 @endforeach
                             </div>
-                            <p class="text-[10px] text-slate-500 mt-2">Jika tidak memilih personel, biaya dihitung dengan tarif rata-rata LC.</p>
+                            <p class="text-[10px] text-slate-500 mt-2">Biaya LC dihitung setelah Anda memilih personel.</p>
                         </div>
                     </div>
                 </div>
@@ -303,9 +303,6 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // FIX: tarif default LC dari database (bukan angka tetap)
-        const DEFAULT_LC_RATE = {{ (int) $defaultLcRate }};
-
         const packageSelector = document.getElementById('package-selector');
         const roomSelector = document.getElementById('room-selector');
         const durationInput = document.getElementById('duration-selector');
@@ -373,7 +370,7 @@
                 roomCost = pricePerHour * duration;
             }
 
-            // FIX: LC dihitung dari tarif personel terpilih x durasi (atau tarif default x orang x durasi)
+            // FIX: LC dihitung hanya dari tarif personel terpilih x durasi (0 jika belum ada personel dipilih)
             let lcCost = 0;
             let lcDetail = '';
             if (lcToggle.checked) {
@@ -389,9 +386,8 @@
                         lcCost = ratePerHourTotal * hours;
                         lcDetail = checked.length + ' LC pilihan x ' + hours + ' jam (' + formatRp(ratePerHourTotal) + '/jam)';
                     } else {
-                        const qty = parseInt(lcQty.value) || 1;
-                        lcCost = DEFAULT_LC_RATE * qty * hours;
-                        lcDetail = qty + ' LC x ' + hours + ' jam (tarif rata-rata ' + formatRp(DEFAULT_LC_RATE) + '/jam)';
+                        lcCost = 0;
+                        lcDetail = 'Belum ada personel LC dipilih';
                     }
                 }
             }

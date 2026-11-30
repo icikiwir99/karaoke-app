@@ -91,13 +91,6 @@ class CustomerController extends Controller
         return view('customer.promos', compact('promos'));
     }
 
-    // FIX: tarif default LC diambil dari database (rata-rata tarif LC aktif), bukan angka hardcode 175000
-    private function defaultLcRate(): int
-    {
-        $avg = Companion::where('status', '!=', 'off')->avg('price_per_hour');
-        return $avg ? (int) round($avg) : 175000; // 175000 hanya cadangan jika tabel LC kosong
-    }
-
     public function reservationForm(Request $request)
     {
         $selectedRoomId = $request->query('room_id');
@@ -107,11 +100,10 @@ class CustomerController extends Controller
         $packages = Package::with(['items.product'])->active()->get();
         $companions = Companion::where('status', '!=', 'off')->get();
         $products = Product::active()->where('stock', '>', 0)->get()->groupBy('category');
-        $defaultLcRate = $this->defaultLcRate(); // FIX: dikirim ke view untuk perhitungan di browser
 
         return view('customer.reservation', compact(
             'rooms', 'packages', 'companions', 'products',
-            'selectedRoomId', 'selectedPackageId', 'defaultLcRate'
+            'selectedRoomId', 'selectedPackageId'
         ));
     }
 
@@ -168,11 +160,9 @@ class CustomerController extends Controller
                     $lcCharge = (float) $selectedCompanions->sum('price_per_hour') * $lcHours;
                 }
             } else {
-                // Tidak ada personel dipilih: pakai tarif default dari database x jumlah orang x jam
+                // Tidak ada personel dipilih: biaya LC = 0 (tanpa tarif rata-rata)
                 $lcQty = max(1, (int) ($validated['lc_qty'] ?? 1));
-                if (!$package) {
-                    $lcCharge = $this->defaultLcRate() * $lcQty * $lcHours;
-                }
+                $lcCharge = 0;
             }
         }
 
