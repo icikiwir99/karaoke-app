@@ -221,9 +221,22 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">URL Gambar</label>
-                <input type="text" name="image" placeholder="https://... atau images/products/nama.jpg"
-                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Gambar Produk (Upload ke Cloudinary)</label>
+                <div class="cloudinary-uploader space-y-2"
+                    data-cloud-name="{{ config('services.cloudinary.cloud_name') }}"
+                    data-upload-preset="{{ config('services.cloudinary.upload_preset') }}"
+                    data-target-input="add_image"
+                    data-preview="add_image_preview"
+                    data-status="add_image_status"
+                    data-submit-btn="add_product_submit">
+                    <input type="hidden" name="image" id="add_image" value="">
+                    <input type="file" accept="image/*"
+                        class="cloudinary-file-input w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600/30 file:text-purple-300 hover:file:bg-purple-600/50 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                    <div class="flex items-center gap-3">
+                        <img id="add_image_preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-cover border border-slate-700">
+                        <span id="add_image_status" class="text-[11px] text-slate-400"></span>
+                    </div>
+                </div>
             </div>
 
             <div>
@@ -233,7 +246,7 @@
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-sm shadow-xl shadow-purple-600/30 transition-all">
+                <button type="submit" id="add_product_submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-sm shadow-xl shadow-purple-600/30 transition-all">
                     Simpan Produk Baru
                 </button>
             </div>
@@ -318,9 +331,22 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">URL Gambar</label>
-                <input type="text" name="image" id="edit_image" placeholder="https://... atau images/products/nama.jpg"
-                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Gambar Produk (Upload ke Cloudinary)</label>
+                <div class="cloudinary-uploader space-y-2"
+                    data-cloud-name="{{ config('services.cloudinary.cloud_name') }}"
+                    data-upload-preset="{{ config('services.cloudinary.upload_preset') }}"
+                    data-target-input="edit_image"
+                    data-preview="edit_image_preview"
+                    data-status="edit_image_status"
+                    data-submit-btn="edit_product_submit">
+                    <input type="hidden" name="image" id="edit_image" value="">
+                    <input type="file" accept="image/*" id="edit_image_file"
+                        class="cloudinary-file-input w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                    <div class="flex items-center gap-3">
+                        <img id="edit_image_preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-cover border border-slate-700">
+                        <span id="edit_image_status" class="text-[11px] text-slate-400"></span>
+                    </div>
+                </div>
             </div>
 
             <div>
@@ -330,7 +356,7 @@
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 transition-all">
+                <button type="submit" id="edit_product_submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 transition-all">
                     Perbarui Data Produk
                 </button>
             </div>
@@ -357,8 +383,91 @@
         document.getElementById('edit_min_stock').value = prod.min_stock;
         document.getElementById('edit_alcohol_content').value = prod.alcohol_content || '';
         document.getElementById('edit_image').value = prod.image || '';
+        document.getElementById('edit_image_file').value = '';
+        document.getElementById('edit_image_status').textContent = '';
+
+        const editPreview = document.getElementById('edit_image_preview');
+        if (prod.image) {
+            editPreview.src = (prod.image.startsWith('http://') || prod.image.startsWith('https://'))
+                ? prod.image
+                : '/' + prod.image.replace(/^\/+/, '');
+            editPreview.classList.remove('hidden');
+        } else {
+            editPreview.src = '';
+            editPreview.classList.add('hidden');
+        }
+
         document.getElementById('edit_description').value = prod.description || '';
         openModal('editProductModal');
     }
+
+    document.querySelectorAll('.cloudinary-file-input').forEach(function (fileInput) {
+        fileInput.addEventListener('change', async function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const container = this.closest('.cloudinary-uploader');
+            const cloudName = container.dataset.cloudName;
+            const uploadPreset = container.dataset.uploadPreset;
+            const targetInput = document.getElementById(container.dataset.targetInput);
+            const preview = document.getElementById(container.dataset.preview);
+            const statusEl = document.getElementById(container.dataset.status);
+            const submitBtn = document.getElementById(container.dataset.submitBtn);
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                statusEl.textContent = 'Format file harus JPG, PNG, atau WebP.';
+                statusEl.className = 'text-[11px] text-rose-400';
+                this.value = '';
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                statusEl.textContent = 'Ukuran file maksimal 5 MB.';
+                statusEl.className = 'text-[11px] text-rose-400';
+                this.value = '';
+                return;
+            }
+
+            if (!cloudName || !uploadPreset) {
+                statusEl.textContent = 'Konfigurasi Cloudinary belum diisi.';
+                statusEl.className = 'text-[11px] text-rose-400';
+                return;
+            }
+
+            statusEl.textContent = 'Mengunggah...';
+            statusEl.className = 'text-[11px] text-amber-300';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', uploadPreset);
+
+                const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.secure_url) {
+                    throw new Error(data.error?.message || 'Gagal mengunggah gambar.');
+                }
+
+                targetInput.value = data.secure_url;
+                preview.src = data.secure_url;
+                preview.classList.remove('hidden');
+                statusEl.textContent = 'Berhasil';
+                statusEl.className = 'text-[11px] text-emerald-400';
+            } catch (err) {
+                statusEl.textContent = err.message || 'Gagal mengunggah gambar.';
+                statusEl.className = 'text-[11px] text-rose-400';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        });
+    });
 </script>
 @endsection

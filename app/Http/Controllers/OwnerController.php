@@ -121,7 +121,7 @@ class OwnerController extends Controller
             'stock' => 'required|integer|min:0',
             'min_stock' => 'required|integer|min:0',
             'alcohol_content' => 'nullable|string|max:50',
-            'image' => 'nullable|string|max:500',
+            'image' => 'nullable|url|max:500',
             'description' => 'nullable|string',
         ]);
 
@@ -142,7 +142,7 @@ class OwnerController extends Controller
             'stock' => 'required|integer|min:0',
             'min_stock' => 'required|integer|min:0',
             'alcohol_content' => 'nullable|string|max:50',
-            'image' => 'nullable|string|max:500',
+            'image' => 'nullable|url|max:500',
             'description' => 'nullable|string',
         ]);
 

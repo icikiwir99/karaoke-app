@@ -199,34 +199,32 @@
                         @if(isset($products['alcohol']))
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-2">Minuman Khusus & Miras:</span>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3">
                                     @foreach($products['alcohol'] as $prod)
-                                        <div class="p-2.5 bg-slate-900/80 border border-slate-800 rounded-xl flex items-center gap-3 text-xs">
-                                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0 flex items-center justify-center">
+                                        <div class="p-2.5 bg-slate-900/80 border border-slate-800 rounded-xl flex flex-col text-xs">
+                                            <div class="aspect-square w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800 mb-2.5 flex items-center justify-center">
                                                 @if($prod->image_url)
                                                     <img src="{{ $prod->image_url }}" alt="{{ $prod->name }}" loading="lazy"
                                                         class="w-full h-full object-cover"
                                                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                                                    <div class="hidden w-full h-full flex items-center justify-center text-amber-400/60 text-lg">
+                                                    <div class="hidden w-full h-full flex items-center justify-center text-amber-400/60 text-2xl">
                                                         <i class="fa-solid fa-martini-glass-citrus"></i>
                                                     </div>
                                                 @else
-                                                    <div class="w-full h-full flex items-center justify-center text-amber-400/60 text-lg">
+                                                    <div class="w-full h-full flex items-center justify-center text-amber-400/60 text-2xl">
                                                         <i class="fa-solid fa-martini-glass-citrus"></i>
                                                     </div>
                                                 @endif
                                             </div>
-                                            <div class="flex-1 min-w-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
-                                                <div class="min-w-0">
-                                                    <p class="font-bold text-slate-200 line-clamp-2 leading-snug">{{ $prod->name }}</p>
-                                                    <span class="text-[10px] text-amber-400 font-mono font-semibold mt-0.5 block">{{ $prod->formatted_price }}</span>
-                                                </div>
-                                                <div class="flex items-center space-x-1 shrink-0">
-                                                    {{-- FIX: data-stepper + max = sisa stok produk --}}
-                                                    <input type="number" data-stepper min="0" max="{{ $prod->stock }}" name="preorder_products[{{ $prod->id }}]" value="{{ old('preorder_products.' . $prod->id, 0) }}"
-                                                        data-price="{{ $prod->selling_price }}"
-                                                        class="preorder-input w-14 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-center text-xs text-white focus:outline-none focus:border-amber-400 font-mono">
-                                                </div>
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-slate-200 leading-snug line-clamp-2 min-h-[2.25rem]">{{ $prod->name }}</p>
+                                                <span class="text-[11px] text-amber-400 font-mono font-semibold mt-1 block">{{ $prod->formatted_price }}</span>
+                                            </div>
+                                            <div class="mt-auto pt-2.5 w-full flex items-center justify-between">
+                                                {{-- FIX: data-stepper + max = sisa stok produk --}}
+                                                <input type="number" data-stepper min="0" max="{{ $prod->stock }}" name="preorder_products[{{ $prod->id }}]" value="{{ old('preorder_products.' . $prod->id, 0) }}"
+                                                    data-price="{{ $prod->selling_price }}"
+                                                    class="preorder-input w-full px-2 py-1 bg-slate-950 border border-slate-700 rounded text-center text-xs text-white focus:outline-none focus:border-amber-400 font-mono">
                                             </div>
                                         </div>
                                     @endforeach
@@ -237,34 +235,32 @@
                         @if(isset($products['food']))
                             <div class="pt-2">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400 block mb-2">Makanan & Snack:</span>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3">
                                     @foreach($products['food'] as $prod)
-                                        <div class="p-2.5 bg-slate-900/80 border border-slate-800 rounded-xl flex items-center gap-3 text-xs">
-                                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0 flex items-center justify-center">
+                                        <div class="p-2.5 bg-slate-900/80 border border-slate-800 rounded-xl flex flex-col text-xs">
+                                            <div class="aspect-square w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800 mb-2.5 flex items-center justify-center">
                                                 @if($prod->image_url)
                                                     <img src="{{ $prod->image_url }}" alt="{{ $prod->name }}" loading="lazy"
                                                         class="w-full h-full object-cover"
                                                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                                                    <div class="hidden w-full h-full flex items-center justify-center text-purple-400/60 text-lg">
+                                                    <div class="hidden w-full h-full flex items-center justify-center text-purple-400/60 text-2xl">
                                                         <i class="fa-solid fa-utensils"></i>
                                                     </div>
                                                 @else
-                                                    <div class="w-full h-full flex items-center justify-center text-purple-400/60 text-lg">
+                                                    <div class="w-full h-full flex items-center justify-center text-purple-400/60 text-2xl">
                                                         <i class="fa-solid fa-utensils"></i>
                                                     </div>
                                                 @endif
                                             </div>
-                                            <div class="flex-1 min-w-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
-                                                <div class="min-w-0">
-                                                    <p class="font-bold text-slate-200 line-clamp-2 leading-snug">{{ $prod->name }}</p>
-                                                    <span class="text-[10px] text-purple-400 font-mono font-semibold mt-0.5 block">{{ $prod->formatted_price }}</span>
-                                                </div>
-                                                <div class="flex items-center space-x-1 shrink-0">
-                                                    {{-- FIX: data-stepper + max = sisa stok produk --}}
-                                                    <input type="number" data-stepper min="0" max="{{ $prod->stock }}" name="preorder_products[{{ $prod->id }}]" value="{{ old('preorder_products.' . $prod->id, 0) }}"
-                                                        data-price="{{ $prod->selling_price }}"
-                                                        class="preorder-input w-14 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-center text-xs text-white focus:outline-none focus:border-purple-400 font-mono">
-                                                </div>
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-slate-200 leading-snug line-clamp-2 min-h-[2.25rem]">{{ $prod->name }}</p>
+                                                <span class="text-[11px] text-purple-400 font-mono font-semibold mt-1 block">{{ $prod->formatted_price }}</span>
+                                            </div>
+                                            <div class="mt-auto pt-2.5 w-full flex items-center justify-between">
+                                                {{-- FIX: data-stepper + max = sisa stok produk --}}
+                                                <input type="number" data-stepper min="0" max="{{ $prod->stock }}" name="preorder_products[{{ $prod->id }}]" value="{{ old('preorder_products.' . $prod->id, 0) }}"
+                                                    data-price="{{ $prod->selling_price }}"
+                                                    class="preorder-input w-full px-2 py-1 bg-slate-950 border border-slate-700 rounded text-center text-xs text-white focus:outline-none focus:border-purple-400 font-mono">
                                             </div>
                                         </div>
                                     @endforeach

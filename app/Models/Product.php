@@ -75,6 +75,10 @@ class Product extends Model
             return null;
         }
 
+        if (str_contains($this->image, 'res.cloudinary.com') && str_contains($this->image, '/upload/')) {
+            return str_replace('/upload/', '/upload/w_400,h_400,c_fill,q_auto,f_auto/', $this->image);
+        }
+
         if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
             return $this->image;
         }
