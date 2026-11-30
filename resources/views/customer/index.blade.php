@@ -193,9 +193,16 @@
             <div class="bg-[#0c1222] border border-slate-800 rounded-2xl p-5 hover:border-amber-500/40 transition-all flex flex-col justify-between group">
                 <div>
                     <div class="w-full h-36 rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 flex items-center justify-center mb-4 relative overflow-hidden">
-                        <i class="fa-solid fa-wine-bottle text-5xl text-amber-400/40 group-hover:scale-110 group-hover:text-amber-400 transition-all"></i>
+                        @if($alc->image_url)
+                            <img src="{{ $alc->image_url }}" alt="{{ $alc->name }}" loading="lazy"
+                                class="w-full h-full object-cover"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <i class="hidden fa-solid fa-wine-bottle text-5xl text-amber-400/40 group-hover:scale-110 group-hover:text-amber-400 transition-all"></i>
+                        @else
+                            <i class="fa-solid fa-wine-bottle text-5xl text-amber-400/40 group-hover:scale-110 group-hover:text-amber-400 transition-all"></i>
+                        @endif
                         @if($alc->alcohol_content)
-                            <span class="absolute top-2 right-2 bg-slate-950/80 border border-slate-700 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold">
+                            <span class="z-10 absolute top-2 right-2 bg-slate-950/80 border border-slate-700 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold">
                                 {{ $alc->alcohol_content }}
                             </span>
                         @endif

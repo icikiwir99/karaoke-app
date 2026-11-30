@@ -62,20 +62,30 @@
                     <div>
                         <!-- Icon Card Header -->
                         <div class="w-full h-36 rounded-xl bg-gradient-to-tr from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center mb-4 relative overflow-hidden">
-                            @if($product->category === 'alcohol')
-                                <i class="fa-solid fa-wine-bottle text-5xl text-amber-400/40 group-hover:scale-110 group-hover:text-amber-400 transition-all"></i>
-                                @if($product->alcohol_content)
-                                    <span class="absolute top-2 right-2 bg-amber-500/20 border border-amber-500/40 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold">
-                                        {{ $product->alcohol_content }}
-                                    </span>
-                                @endif
-                            @elseif($product->category === 'food')
-                                <i class="fa-solid fa-burger text-5xl text-purple-400/40 group-hover:scale-110 group-hover:text-purple-400 transition-all"></i>
+                            @php
+                                $placeholderIcon = match($product->category) {
+                                    'alcohol' => 'fa-wine-bottle text-amber-400/40 group-hover:text-amber-400',
+                                    'food' => 'fa-burger text-purple-400/40 group-hover:text-purple-400',
+                                    default => 'fa-glass-water text-cyan-400/40 group-hover:text-cyan-400',
+                                };
+                            @endphp
+
+                            @if($product->image_url)
+                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                                <i class="hidden fa-solid {{ $placeholderIcon }} text-5xl group-hover:scale-110 transition-all"></i>
                             @else
-                                <i class="fa-solid fa-glass-water text-5xl text-cyan-400/40 group-hover:scale-110 group-hover:text-cyan-400 transition-all"></i>
+                                <i class="fa-solid {{ $placeholderIcon }} text-5xl group-hover:scale-110 transition-all"></i>
                             @endif
 
-                            <span class="absolute bottom-2 left-2 bg-slate-950/80 border border-slate-800 text-[9px] uppercase tracking-wider font-bold text-slate-400 px-2 py-0.5 rounded">
+                            @if($product->category === 'alcohol' && $product->alcohol_content)
+                                <span class="z-10 absolute top-2 right-2 bg-amber-500/20 border border-amber-500/40 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold backdrop-blur-sm">
+                                    {{ $product->alcohol_content }}
+                                </span>
+                            @endif
+
+                            <span class="z-10 absolute bottom-2 left-2 bg-slate-950/80 border border-slate-800 text-[9px] uppercase tracking-wider font-bold text-slate-400 px-2 py-0.5 rounded">
                                 Satuan: {{ ucfirst($product->unit) }}
                             </span>
                         </div>
