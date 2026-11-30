@@ -69,6 +69,19 @@ class Product extends Model
         return 'Rp ' . number_format($this->purchase_price, 0, ',', '.');
     }
 
+    public function getImageUrlAttribute(): ?string
+    {
+        if (empty($this->image)) {
+            return null;
+        }
+
+        if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
+            return $this->image;
+        }
+
+        return asset($this->image);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

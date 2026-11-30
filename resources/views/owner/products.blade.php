@@ -60,10 +60,28 @@
                     @forelse($products as $p)
                         <tr class="hover:bg-slate-900/40 transition-colors">
                             <td class="py-3.5 px-4 font-bold text-white">
-                                <span class="block text-sm">{{ $p->name }}</span>
-                                @if($p->alcohol_content)
-                                    <span class="text-[10px] text-amber-400 font-mono font-semibold">{{ $p->alcohol_content }}</span>
-                                @endif
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg overflow-hidden bg-slate-900 border border-slate-800 shrink-0 flex items-center justify-center">
+                                        @if($p->image_url)
+                                            <img src="{{ $p->image_url }}" alt="{{ $p->name }}" loading="lazy"
+                                                class="w-full h-full object-cover"
+                                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                                            <div class="hidden w-full h-full flex items-center justify-center text-slate-500 text-xs">
+                                                <i class="fa-solid {{ $p->category === 'alcohol' ? 'fa-martini-glass-citrus' : 'fa-utensils' }}"></i>
+                                            </div>
+                                        @else
+                                            <div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">
+                                                <i class="fa-solid {{ $p->category === 'alcohol' ? 'fa-martini-glass-citrus' : 'fa-utensils' }}"></i>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm">{{ $p->name }}</span>
+                                        @if($p->alcohol_content)
+                                            <span class="text-[10px] text-amber-400 font-mono font-semibold">{{ $p->alcohol_content }}</span>
+                                        @endif
+                                    </div>
+                                </div>
                             </td>
                             <td class="py-3.5 px-4">
                                 @if($p->category === 'alcohol')
@@ -203,6 +221,12 @@
             </div>
 
             <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">URL Gambar</label>
+                <input type="text" name="image" placeholder="https://... atau images/products/nama.jpg"
+                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+            </div>
+
+            <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Deskripsi Produk</label>
                 <textarea name="description" rows="2" placeholder="Keterangan rasa, pairing, atau penyajian..."
                     class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"></textarea>
@@ -294,6 +318,12 @@
             </div>
 
             <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">URL Gambar</label>
+                <input type="text" name="image" id="edit_image" placeholder="https://... atau images/products/nama.jpg"
+                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+            </div>
+
+            <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Deskripsi Produk</label>
                 <textarea name="description" id="edit_description" rows="2"
                     class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500"></textarea>
@@ -326,6 +356,7 @@
         document.getElementById('edit_stock').value = prod.stock;
         document.getElementById('edit_min_stock').value = prod.min_stock;
         document.getElementById('edit_alcohol_content').value = prod.alcohol_content || '';
+        document.getElementById('edit_image').value = prod.image || '';
         document.getElementById('edit_description').value = prod.description || '';
         openModal('editProductModal');
     }
