@@ -952,5 +952,7 @@ class DatabaseSeeder extends Seeder
             'price' => 70000,
             'subtotal' => 70000,
         ]);
+
+        $this->call(AlcoholMenuSeeder::class);
     }
 }
