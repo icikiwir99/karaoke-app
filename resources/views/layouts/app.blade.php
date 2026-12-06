@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'HY KAROKE AND LOUNGE & Executive Lounge')</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c1222' stroke='url(%23g)' stroke-width='4'/%3E%3Crect x='26' y='14' width='12' height='22' rx='6' fill='%23fbbf24'/%3E%3Cpath d='M20 30a12 12 0 0 0 24 0' fill='none' stroke='%23a855f7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 42v8M25 50h14' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
