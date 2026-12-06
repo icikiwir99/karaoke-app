@@ -2,6 +2,7 @@
 
 Aplikasi web **Sistem Informasi Manajemen, Reservasi Online, & Point of Sale (POS)** untuk **HY Karaoke & Lounge**. Proyek ini dibangun dengan **Laravel 13** dan mencakup portal publik pelanggan (katalog kamar, katalog F&B/Miras, pencarian lagu, promo, serta formulir reservasi online dengan pre-order dan integrasi WhatsApp), panel operasional **Kasir/POS**, serta panel eksekutif **Owner**.
 
+Link Demo: https://karaoke-app.vercel.app
 ---
 
 ## Tech Stack & Arsitektur
@@ -48,38 +49,6 @@ Aplikasi web **Sistem Informasi Manajemen, Reservasi Online, & Point of Sale (PO
 
 ---
 
-## Struktur Direktori Utama
-
-```text
-karoke/
-├── api/                         # Entrypoint serverless PHP untuk Vercel (api/index.php)
-├── app/
-│   ├── Http/Controllers/        # AuthController, CustomerController, KasirController, OwnerController
-│   └── Models/                  # Booking, BookingCompanion, BookingItem, CashierShift, CashMovement,
-│                                # Companion, Package, PackageItem, Product, Promo, Room, Sale, SaleItem, Song, User
-├── config/                      # Konfigurasi aplikasi (termasuk Cloudinary di config/services.php)
-├── database/
-│   ├── migrations/              # Skema tabel sistem karaoke & Laravel default
-│   └── seeders/                 # DatabaseSeeder untuk data awal
-├── public/                      # Aset publik, gambar produk lokal, dan hasil build Vite
-├── resources/
-│   └── views/
-│       ├── auth/                # Halaman login & register
-│       ├── customer/            # Beranda, rooms, menu, songs, promos, reservation, reservation_success
-│       ├── kasir/               # Dashboard, rooms_grid, companions, reservations, pos, shifts, thermal_receipt
-│       ├── owner/               # Dashboard, products, rooms, packages, companions, users, reports
-│       ├── layouts/             # layouts/app.blade.php (publik) & layouts/admin.blade.php (kasir/owner)
-│       └── partials/            # Komponen UI bersama (seperti stepper.blade.php)
-├── routes/
-│   └── web.php                  # Definisi seluruh route publik, kasir, dan owner
-├── tests/                       # Pengujian fitur & unit (PHPUnit)
-├── composer.json                # Dependensi PHP & skrip Laravel
-├── package.json                 # Dependensi frontend & skrip Vite
-└── vercel.json                  # Konfigurasi routing & environment runtime Vercel
-```
-
----
-
 ## Panduan Instalasi & Menjalankan Secara Lokal (Windows / Laragon)
 
 ### Prasyarat
@@ -90,7 +59,7 @@ karoke/
 
 1. **Clone repositori** ke direktori web Laragon (misalnya `C:\laragon\www\karoke`):
    ```powershell
-   git clone <url-repositori-anda> C:\laragon\www\karoke
+   git clone https://github.com/icikiwir99/karaoke-app.git C:\laragon\www\karoke
    cd C:\laragon\www\karoke
    ```
 
@@ -156,5 +125,3 @@ Berikut variabel environment utama yang digunakan aplikasi (isi nilai sesuai lin
 | `FILESYSTEM_DISK` | Disk penyimpanan file | `local` |
 | `CLOUDINARY_CLOUD_NAME` | Nama cloud Cloudinary untuk upload gambar produk di panel Owner | `<cloud-name-anda>` |
 | `CLOUDINARY_UPLOAD_PRESET` | Nama *unsigned upload preset* Cloudinary | `<upload-preset-anda>` |
-
-> **Catatan Deployment Vercel:** Pengaturan `APP_CONFIG_CACHE`, `VIEW_COMPILED_PATH` (`/tmp`), `CACHE_STORE=array`, `SESSION_DRIVER=cookie`, dan `LOG_CHANNEL=stderr` sudah dikonfigurasi di `vercel.json`. Pastikan variabel database dan Cloudinary turut diatur pada *Environment Variables* di dashboard Vercel.
