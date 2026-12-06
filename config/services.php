@@ -40,4 +40,8 @@ return [
         'upload_preset' => env('CLOUDINARY_UPLOAD_PRESET'),
     ],
 
+    'whatsapp' => [
+        'cashier_number' => env('CASHIER_WHATSAPP_NUMBER', '6281274241875'),
+    ],
+
 ];

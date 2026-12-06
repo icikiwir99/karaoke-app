@@ -94,10 +94,10 @@
 
     <!-- WhatsApp Action Button -->
     <div class="space-y-3">
-        <a href="{{ $whatsappUrl }}" target="_blank"
+        <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener"
             class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-sm shadow-xl shadow-emerald-500/30 flex items-center justify-center transition-all hover:scale-[1.02] border border-emerald-400/40">
             <i class="fa-brands fa-whatsapp text-2xl mr-3"></i>
-            <span>Kirim Konfirmasi ke WhatsApp Kasir / Admin</span>
+            <span>Konfirmasi / Hubungi Kasir via WhatsApp</span>
         </a>
 
         <div class="flex items-center justify-center space-x-4 pt-2">

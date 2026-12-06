@@ -11,6 +11,16 @@
         <p class="text-sm text-slate-400 mt-2">
             Pilihan hidangan lezat dan minuman beralkohol original berkualitas tinggi untuk melengkapi sesi bernyanyi Anda.
         </p>
+        @php
+            $cashierWa = preg_replace('/[^0-9]/', '', config('services.whatsapp.cashier_number', '6281274241875'));
+            $menuWaMsg = "Halo Kasir HY Karaoke & Lounge,\nSaya ingin bertanya atau melakukan pre-order menu F&B / Minuman.";
+        @endphp
+        <div class="mt-5">
+            <a href="https://wa.me/{{ $cashierWa }}?text={{ urlencode($menuWaMsg) }}" target="_blank" rel="noopener"
+                class="inline-flex items-center px-5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white text-xs font-bold transition-all border border-emerald-500/40">
+                <i class="fa-brands fa-whatsapp text-base mr-2"></i> Konfirmasi / Hubungi Kasir via WhatsApp
+            </a>
+        </div>
     </div>
 
     <!-- Category Filters & Search Bar -->

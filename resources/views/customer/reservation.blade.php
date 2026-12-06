@@ -319,6 +319,17 @@
                         <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Reservasi Sekarang
                     </button>
 
+                    @php
+                        $cashierWa = preg_replace('/[^0-9]/', '', config('services.whatsapp.cashier_number', '6281274241875'));
+                        $defaultWaMsg = "Halo Kasir HY Karaoke & Lounge,\nSaya ingin konfirmasi / menanyakan ketersediaan reservasi room karaoke.";
+                    @endphp
+                    <a id="wa-direct-btn"
+                        href="https://wa.me/{{ $cashierWa }}?text={{ urlencode($defaultWaMsg) }}"
+                        target="_blank" rel="noopener"
+                        class="mt-3 w-full py-3 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold text-xs flex items-center justify-center transition-all border border-emerald-500/40">
+                        <i class="fa-brands fa-whatsapp text-base mr-2"></i> Konfirmasi / Hubungi Kasir via WhatsApp
+                    </a>
+
                     <span class="block text-center text-[10px] text-slate-500 mt-3">Tidak dipungut biaya booking online. Pembayaran dilakukan di kasir saat tiba.</span>
                 </div>
             </div>
@@ -433,6 +444,41 @@
             summaryLcDetail.textContent = lcDetail;
             summaryFnb.textContent = formatRp(fnbCost);
             summaryGrand.textContent = formatRp(grandTotal);
+
+            // Update link WhatsApp Kasir secara real-time sesuai isi form (atau template standar bila belum diisi)
+            const waBtn = document.getElementById('wa-direct-btn');
+            if (waBtn) {
+                const cashierWa = @json(preg_replace('/[^0-9]/', '', config('services.whatsapp.cashier_number', '6281274241875')));
+                const customerName = (document.querySelector('input[name="customer_name"]')?.value || '').trim();
+                const roomText = roomSelector.value ? roomSelector.options[roomSelector.selectedIndex].text.trim() : '';
+                const pkgText = packageSelector.value ? packageSelector.options[packageSelector.selectedIndex].text.trim() : '';
+                const startDate = document.getElementById('start_date')?.value || '';
+                const startHour = document.getElementById('start_hour')?.value || '';
+
+                const preorderLines = [];
+                preorderInputs.forEach(input => {
+                    const qty = parseInt(input.value) || 0;
+                    if (qty > 0) {
+                        const card = input.closest('.flex-col');
+                        const prodName = card?.querySelector('p')?.textContent?.trim() || 'Item';
+                        preorderLines.push(`- ${prodName} (${qty}x)`);
+                    }
+                });
+
+                let msg;
+                if (!customerName && !roomText && !pkgText && preorderLines.length === 0) {
+                    msg = "Halo Kasir HY Karaoke & Lounge,\nSaya ingin konfirmasi / menanyakan ketersediaan reservasi room karaoke.";
+                } else {
+                    msg = "Halo Kasir HY Karaoke & Lounge,\nSaya ingin konfirmasi / konsultasi reservasi:\n\n";
+                    if (customerName) msg += `Nama Pemesan: ${customerName}\n`;
+                    if (pkgText) msg += `Paket: ${pkgText}\n`;
+                    if (roomText) msg += `Pilihan Room: ${roomText}\n`;
+                    if (startDate || startHour) msg += `Tanggal & Jam: ${startDate} ${startHour} WIB (${duration} Jam)\n`;
+                    if (preorderLines.length > 0) msg += `\nPre-Order Menu/Miras:\n${preorderLines.join('\n')}\n`;
+                    msg += `\nEstimasi Total: ${formatRp(grandTotal)}`;
+                }
+                waBtn.href = `https://wa.me/${cashierWa}?text=${encodeURIComponent(msg)}`;
+            }
         }
 
         function syncLcPanel() {
@@ -476,6 +522,9 @@
             inp.addEventListener('input', calculateTotal);
             inp.addEventListener('change', calculateTotal);
         });
+        document.querySelector('input[name="customer_name"]')?.addEventListener('input', calculateTotal);
+        document.getElementById('start_date')?.addEventListener('change', calculateTotal);
+        document.getElementById('start_hour')?.addEventListener('change', calculateTotal);
 
         // Initial state (juga saat halaman kembali dengan old input setelah error)
         syncLcPanel();

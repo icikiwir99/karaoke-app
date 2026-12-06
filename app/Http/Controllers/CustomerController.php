@@ -264,7 +264,7 @@ class CustomerController extends Controller
     public function reservationSuccess($id)
     {
         $booking = Booking::with(['room', 'package', 'items.product', 'companions.companion'])->findOrFail($id);
-        $adminPhone = '081234567890'; // Admin WhatsApp
+        $adminPhone = config('services.whatsapp.cashier_number', '6281274241875');
         $whatsappUrl = $booking->generateWhatsAppUrl($adminPhone);
 
         return view('customer.reservation_success', compact('booking', 'whatsappUrl'));
