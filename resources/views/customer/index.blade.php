@@ -131,11 +131,11 @@
                     <h3 class="text-xl font-bold text-white mt-1 group-hover:text-amber-300 transition-colors">{{ $t['name'] }}</h3>
                     <p class="text-xs text-slate-400 mt-2 leading-relaxed">
                         @if($typeKey === 'vip')
-                            Dilengkapi Private Bar Counter, Wine Chiller, 6 Gold Mics, dan Dedicated Waiter.
+                            Dilengkapi Sofa panjang yang eksklusif, Wine Chiller, 6 Gold Mics, Laser Dynamic Lighting, dan Private Restroom.
                         @elseif($typeKey === 'large')
-                            Dilengkapi Mini Stage Podium, Dual 75" Screen, dan Smoke Machine Konser.
+                            Dilengkapi Sofa panjang, Dual 75" Screen, Laser Dynamic Lighting, dan Private Restroom.
                         @elseif($typeKey === 'medium')
-                            Sound system JBL Karaoke, 4 Mics, dan Laser Dynamic Lighting.
+                            Sound system JBL Karaoke, 4 Mics, Private Restroom, dan Laser Dynamic Lighting.
                         @else
                             Akustik ruang intim, sofa kulit empuk, dan 2 mic nirkabel profesional.
                         @endif
