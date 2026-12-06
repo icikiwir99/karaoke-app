@@ -2,7 +2,7 @@
 
 Aplikasi web **Sistem Informasi Manajemen, Reservasi Online, & Point of Sale (POS)** untuk **HY Karaoke & Lounge**. Proyek ini dibangun dengan **Laravel 13** dan mencakup portal publik pelanggan (katalog kamar, katalog F&B/Miras, pencarian lagu, promo, serta formulir reservasi online dengan pre-order dan integrasi WhatsApp), panel operasional **Kasir/POS**, serta panel eksekutif **Owner**.
 
-Link Demo: https://karaoke-app.vercel.app
+Link Demo: https://hy-karaoke-lounge.vercel.app
 ---
 
 ## Tech Stack & Arsitektur
