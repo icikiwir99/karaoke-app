@@ -103,13 +103,12 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @php
             $types = [
-                'small' => ['name' => 'Small Room', 'cap' => '2-4 Orang', 'icon' => 'fa-users', 'color' => 'from-blue-600 to-indigo-600', 'price' => 'Rp 85.000 / Jam'],
-                'medium' => ['name' => 'Medium Room', 'cap' => '6-8 Orang', 'icon' => 'fa-people-group', 'color' => 'from-purple-600 to-violet-600', 'price' => 'Rp 140.000 / Jam'],
-                'large' => ['name' => 'Large Room', 'cap' => '12-16 Orang', 'icon' => 'fa-champagne-glasses', 'color' => 'from-pink-600 to-rose-600', 'price' => 'Rp 240.000 / Jam'],
-                'vip' => ['name' => 'Imperial VIP Suite', 'cap' => '20-25 Orang', 'icon' => 'fa-crown', 'color' => 'from-amber-500 to-amber-700', 'price' => 'Rp 450.000 / Jam'],
+                'medium' => ['name' => 'Medium Room', 'cap' => 'Min. 8 Orang', 'icon' => 'fa-people-group', 'color' => 'from-purple-600 to-violet-600', 'price' => 'Rp 140.000 / Jam'],
+                'large' => ['name' => 'Large Room', 'cap' => '16 Orang', 'icon' => 'fa-champagne-glasses', 'color' => 'from-pink-600 to-rose-600', 'price' => 'Rp 240.000 / Jam'],
+                'vip' => ['name' => 'Imperial VIP Suite', 'cap' => '25 Orang', 'icon' => 'fa-crown', 'color' => 'from-amber-500 to-amber-700', 'price' => 'Rp 450.000 / Jam'],
             ];
         @endphp
 

@@ -17,14 +17,13 @@
     <div class="space-y-16">
         @php
             $tierLabels = [
-                'small' => ['title' => 'Small Room (Kapasitas 2-4 Orang)', 'desc' => 'Pilihan tepat untuk hangout santai berdua atau bersama beberapa teman terdekat.', 'badge' => 'POPULER'],
-                'medium' => ['title' => 'Medium Room (Kapasitas 6-8 Orang)', 'desc' => 'Ruangan favorit untuk pesta keluarga kecil, reuni akrab, atau arisan seru.', 'badge' => 'BEST SELLER'],
-                'large' => ['title' => 'Large Room (Kapasitas 12-16 Orang)', 'desc' => 'Kamar luas dengan panggung mini dan efek lighting konser untuk grup besar.', 'badge' => 'PARTY SIZE'],
-                'vip' => ['title' => 'Imperial VIP Suite (Kapasitas 20-25 Orang)', 'desc' => 'Suite privat termewah dengan private bar, toilet dalam eksklusif, dan pelayan pribadi.', 'badge' => 'ULTRA LUXURY'],
+                'medium' => ['title' => 'Medium Room (Kapasitas Min. 8 Orang)', 'desc' => 'Ruangan favorit dengan 65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, dan Private Restroom.', 'badge' => 'BEST SELLER'],
+                'large' => ['title' => 'Large Room (Kapasitas 16 Orang)', 'desc' => 'Kamar luas dengan 75" 4K Smart TV + Dual Screen, Bose Professional Sound, 4 Wireless Mic, LED Moving Head, Sofa, AC, dan Private Restroom.', 'badge' => 'PARTY SIZE'],
+                'vip' => ['title' => 'Imperial VIP Suite (Kapasitas 25 Orang)', 'desc' => 'Suite privat termewah dengan 85" 8K QLED TV + Dual Screen, Meyer Sound Studio Grade, 6 Gold Mic, Sofa Panjang, AC, Kipas Angin, dan Private Restroom.', 'badge' => 'ULTRA LUXURY'],
             ];
         @endphp
 
-        @foreach(['small', 'medium', 'large', 'vip'] as $typeKey)
+        @foreach(['medium', 'large', 'vip'] as $typeKey)
             @if(isset($rooms[$typeKey]))
                 <div class="border-t border-slate-800/80 pt-10">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6">

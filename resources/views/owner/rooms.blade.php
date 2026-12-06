@@ -155,10 +155,9 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Tipe Ruangan *</label>
                     <select name="type" required class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400">
-                        <option value="small">Small Room (2-4 org)</option>
-                        <option value="medium">Medium Room (6-8 org)</option>
-                        <option value="large">Large Room (12-16 org)</option>
-                        <option value="vip">VIP Suite (20-25 org)</option>
+                        <option value="medium">Medium Room (Min. 8 org)</option>
+                        <option value="large">Large Room (16 org)</option>
+                        <option value="vip">VIP Suite (25 org)</option>
                     </select>
                 </div>
                 <div>
@@ -243,10 +242,9 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Tipe Ruangan *</label>
                     <select name="type" id="edit_room_type" required class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
-                        <option value="small">Small Room (2-4 org)</option>
-                        <option value="medium">Medium Room (6-8 org)</option>
-                        <option value="large">Large Room (12-16 org)</option>
-                        <option value="vip">VIP Suite (20-25 org)</option>
+                        <option value="medium">Medium Room (Min. 8 org)</option>
+                        <option value="large">Large Room (16 org)</option>
+                        <option value="vip">VIP Suite (25 org)</option>
                     </select>
                 </div>
                 <div>

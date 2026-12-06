@@ -64,38 +64,8 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
         ]);
 
-        // 2. Rooms
+        // 2. Rooms (6 kamar: 2 Medium, 2 Large, 2 VIP)
         $roomsData = [
-            [
-                'room_number' => 'S-01',
-                'name' => 'Neon Glow',
-                'type' => 'small',
-                'price_per_hour' => 85000,
-                'capacity' => 4,
-                'status' => 'available',
-                'facilities' => '50" 4K Smart TV, BMB Professional Sound, 2 Wireless Mic, Mood Lighting',
-                'description' => 'Kamar nyaman dan privat berkapasitas 2-4 orang, cocok untuk hangout santai bersama teman dekat.',
-            ],
-            [
-                'room_number' => 'S-02',
-                'name' => 'Cyber Beat',
-                'type' => 'small',
-                'price_per_hour' => 85000,
-                'capacity' => 4,
-                'status' => 'occupied',
-                'facilities' => '50" 4K Smart TV, BMB Professional Sound, 2 Wireless Mic, Neon Ambient',
-                'description' => 'Interior bergaya futuristik cyberpunk dengan akustik ruang prima.',
-            ],
-            [
-                'room_number' => 'S-03',
-                'name' => 'Retro Sunset',
-                'type' => 'small',
-                'price_per_hour' => 85000,
-                'capacity' => 4,
-                'status' => 'cleaning',
-                'facilities' => '50" 4K Smart TV, Yamaha Audio System, 2 Wireless Mic',
-                'description' => 'Desain hangat retro dengan sofa empuk berlapis kulit sintetis.',
-            ],
             [
                 'room_number' => 'M-01',
                 'name' => 'Sapphire Lounge',
@@ -103,8 +73,8 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 140000,
                 'capacity' => 8,
                 'status' => 'occupied',
-                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 4 Wireless Mic, Laser Lights, iPad Touch Song Selector',
-                'description' => 'Ruangan medium favorit untuk grup 6-8 orang dengan pencahayaan laser dinamis.',
+                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, Private Restroom',
+                'description' => 'Ruangan medium favorit berkapasitas minimal 8 orang dengan JBL Karaoke Sound dan Private Restroom.',
             ],
             [
                 'room_number' => 'M-02',
@@ -113,18 +83,8 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 140000,
                 'capacity' => 8,
                 'status' => 'available',
-                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 4 Wireless Mic, LED Moving Head',
-                'description' => 'Warna merah marun elegan dengan sound system powerful.',
-            ],
-            [
-                'room_number' => 'M-03',
-                'name' => 'Emerald Groove',
-                'type' => 'medium',
-                'price_per_hour' => 140000,
-                'capacity' => 8,
-                'status' => 'available',
-                'facilities' => '65" 4K Smart TV, JBL Sound, 4 Wireless Mic, Strobe FX',
-                'description' => 'Nuansa hijau emerald mewah, sangat nyaman untuk bernyanyi berjam-jam.',
+                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, Private Restroom',
+                'description' => 'Warna merah marun elegan berkapasitas minimal 8 orang dengan sound system powerful.',
             ],
             [
                 'room_number' => 'L-01',
@@ -133,8 +93,8 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 240000,
                 'capacity' => 16,
                 'status' => 'available',
-                'facilities' => '75" 4K Smart TV + Dual Screen, Bose Professional Sound, 4 Wireless Mic, Stage Podium, Smoke Machine',
-                'description' => 'Dilengkapi mini stage podium dan efek smoke machine untuk sensasi konser pribadi.',
+                'facilities' => '75" 4K Smart TV + Dual Screen, Bose Professional Sound, 4 Wireless Mic, LED Moving Head, Meja, Sofa, Asbak Rokok, AC, Private Restroom',
+                'description' => 'Kamar Large berkapasitas 16 orang dengan Dual Screen dan Bose Professional Sound.',
             ],
             [
                 'room_number' => 'L-02',
@@ -143,8 +103,8 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 240000,
                 'capacity' => 16,
                 'status' => 'blocked',
-                'facilities' => '75" 4K Smart TV, Bose Sound, 4 Wireless Mic, DJ Booth Ready',
-                'description' => 'Kamar besar cocok untuk pesta kantor atau ulang tahun keluarga.',
+                'facilities' => '75" 4K Smart TV + Dual Screen, Bose Professional Sound, 4 Wireless Mic, LED Moving Head, Meja, Sofa, Asbak Rokok, AC, Private Restroom',
+                'description' => 'Kamar besar berkapasitas 16 orang cocok untuk pesta kantor atau ulang tahun keluarga.',
                 'block_reason' => 'Perawatan berkala perangkat sound system dan sofa',
             ],
             [
@@ -154,8 +114,8 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 450000,
                 'capacity' => 25,
                 'status' => 'occupied',
-                'facilities' => '85" 8K QLED TV, Meyer Sound Studio Grade, Private Bar Counter, Private Restroom, Dedicated Waiter, 6 Gold Mic',
-                'description' => 'Suite termewah dengan private bar, toilet dalam, dan pelayan pribadi eksklusif.',
+                'facilities' => '85" 8K QLED TV + Dual Screen, Meyer Sound Studio Grade, LED Moving Head, Private Restroom, 6 Gold Mic, Asbak Rokok, Kipas Angin, AC, Meja, Sofa Panjang',
+                'description' => 'Suite termewah berkapasitas 25 orang dengan Meyer Sound Studio Grade dan fasilitas super VIP.',
             ],
             [
                 'room_number' => 'VIP-02',
@@ -164,8 +124,8 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 450000,
                 'capacity' => 25,
                 'status' => 'available',
-                'facilities' => '85" 8K QLED TV, Meyer Sound System, Private Bar Counter, Wine Chiller, Private Restroom',
-                'description' => 'Nuansa penthouse mewah dengan pemandangan kota dan fasilitas super VIP.',
+                'facilities' => '85" 8K QLED TV + Dual Screen, Meyer Sound Studio Grade, LED Moving Head, Private Restroom, 6 Gold Mic, Asbak Rokok, Kipas Angin, AC, Meja, Sofa Panjang',
+                'description' => 'Nuansa penthouse mewah berkapasitas 25 orang dengan fasilitas super VIP lengkap.',
             ],
         ];
 
@@ -183,7 +143,7 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 175000,
                 'commission_rate' => 70.00,
                 'status' => 'in_room',
-                'current_room_id' => $createdRooms['S-02']->id,
+                'current_room_id' => $createdRooms['M-02']->id,
                 'gender' => 'female',
                 'rating' => 4.95,
                 'skills' => 'Pop, R&B, Bilingual (Eng/Id), Fun & Cheerful',
@@ -531,8 +491,8 @@ class DatabaseSeeder extends Seeder
 
         // 5. Packages (Bundling Packages: Room + LC + Alcohol/F&B)
         $pkg1 = Package::create([
-            'name' => 'Paket Chill & Sing (Small Room)',
-            'room_type' => 'small',
+            'name' => 'Paket Chill & Sing (Medium Room)',
+            'room_type' => 'medium',
             'room_hours' => 2,
             'include_lc_qty' => 0,
             'include_lc_hours' => 0,
@@ -698,13 +658,13 @@ class DatabaseSeeder extends Seeder
             'subtotal' => 88000,
         ]);
 
-        // Booking 2: Occupied Room S-02 (Walk-in)
+        // Booking 2: Occupied Room M-02 (Walk-in)
         $bookingOcc1 = Booking::create([
             'booking_code' => 'BK-' . date('Ymd') . '-002',
             'customer_name' => 'Pak Joko & Rekan',
             'customer_phone' => '081344556677',
             'user_id' => null,
-            'room_id' => $createdRooms['S-02']->id,
+            'room_id' => $createdRooms['M-02']->id,
             'package_id' => null,
             'start_time' => Carbon::now()->subMinutes(45),
             'end_time' => Carbon::now()->subMinutes(45)->addHours(2),
@@ -714,10 +674,10 @@ class DatabaseSeeder extends Seeder
             'include_lc' => true,
             'lc_qty' => 1,
             'lc_hours' => 2,
-            'room_charge' => 85000 * 2,
+            'room_charge' => 140000 * 2,
             'lc_charge' => 175000 * 2,
             'preorder_total' => 140000,
-            'total_estimated_price' => (85000 * 2) + (175000 * 2) + 140000,
+            'total_estimated_price' => (140000 * 2) + (175000 * 2) + 140000,
             'whatsapp_sent' => false,
         ]);
         BookingCompanion::create([
@@ -843,7 +803,7 @@ class DatabaseSeeder extends Seeder
         $sale2 = Sale::create([
             'invoice_number' => 'INV-' . date('Ymd') . '-0002',
             'booking_id' => null,
-            'room_id' => $createdRooms['S-01']->id,
+            'room_id' => $createdRooms['M-01']->id,
             'user_id' => $kasir1->id,
             'cashier_shift_id' => $shift->id,
             'customer_name' => 'Rudy Pratama',
@@ -862,8 +822,8 @@ class DatabaseSeeder extends Seeder
         SaleItem::create([
             'sale_id' => $sale2->id,
             'item_type' => 'room',
-            'item_id' => $createdRooms['S-01']->id,
-            'item_name' => 'Sewa Room S-01 (Small) x 2 Jam',
+            'item_id' => $createdRooms['M-01']->id,
+            'item_name' => 'Sewa Room M-01 (Medium) x 2 Jam',
             'quantity' => 2,
             'purchase_price' => 0,
             'price' => 85000,
