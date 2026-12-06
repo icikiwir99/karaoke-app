@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 140000,
                 'capacity' => 8,
                 'status' => 'occupied',
-                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, Private Restroom',
+                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, Private Restroom, Meja, Sofa, Asbak Rokok, AC',
                 'description' => 'Ruangan medium favorit berkapasitas minimal 8 orang dengan JBL Karaoke Sound dan Private Restroom.',
             ],
             [
@@ -83,7 +83,7 @@ class DatabaseSeeder extends Seeder
                 'price_per_hour' => 140000,
                 'capacity' => 8,
                 'status' => 'available',
-                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, Private Restroom',
+                'facilities' => '65" 4K Smart TV, JBL Karaoke Sound, 3 Wireless Mic, LED Moving Head, Private Restroom, Meja, Sofa, Asbak Rokok, AC',
                 'description' => 'Warna merah marun elegan berkapasitas minimal 8 orang dengan sound system powerful.',
             ],
             [

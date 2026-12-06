@@ -17,10 +17,65 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Response;
-use Illuminate\Support\Facades\Storage;
 
 class OwnerController extends Controller
 {
+    /**
+     * Convert uploaded image to compressed Base64 Data URI (max 800px wide, quality 80%)
+     * so uploads work on read-only serverless filesystems (e.g. Vercel), or use external URL.
+     */
+    private function processImageUpload(Request $request, string $fileField = 'image_file', string $urlField = 'image'): ?string
+    {
+        if ($request->hasFile($fileField) && $request->file($fileField)->isValid()) {
+            $file = $request->file($fileField);
+            $raw = file_get_contents($file->getRealPath());
+
+            if ($raw !== false && function_exists('imagecreatefromstring')) {
+                $src = @imagecreatefromstring($raw);
+                if ($src !== false) {
+                    $origW = imagesx($src);
+                    $origH = imagesy($src);
+                    $maxW = 800;
+
+                    if ($origW > $maxW && $origW > 0) {
+                        $newW = $maxW;
+                        $newH = max(1, (int) round($origH * ($maxW / $origW)));
+                        $dst = imagecreatetruecolor($newW, $newH);
+                        imagealphablending($dst, false);
+                        imagesavealpha($dst, true);
+                        imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
+                        imagedestroy($src);
+                        $src = $dst;
+                    }
+
+                    ob_start();
+                    if (function_exists('imagewebp')) {
+                        imagewebp($src, null, 80);
+                        $mime = 'image/webp';
+                    } else {
+                        imagejpeg($src, null, 80);
+                        $mime = 'image/jpeg';
+                    }
+                    $encoded = ob_get_clean();
+                    imagedestroy($src);
+
+                    if ($encoded !== false && strlen($encoded) > 0) {
+                        return 'data:' . $mime . ';base64,' . base64_encode($encoded);
+                    }
+                }
+            }
+
+            if ($raw !== false) {
+                return 'data:' . ($file->getMimeType() ?: 'image/jpeg') . ';base64,' . base64_encode($raw);
+            }
+        }
+
+        if ($request->filled($urlField)) {
+            return trim((string) $request->input($urlField));
+        }
+
+        return null;
+    }
     // Executive Analytics Dashboard
     public function dashboard()
     {
@@ -123,9 +178,15 @@ class OwnerController extends Controller
             'stock' => 'required|integer|min:0',
             'min_stock' => 'required|integer|min:0',
             'alcohol_content' => 'nullable|string|max:50',
-            'image' => 'nullable|url|max:500',
+            'image' => 'nullable|string|max:2000',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'description' => 'nullable|string',
         ]);
+
+        if ($img = $this->processImageUpload($request)) {
+            $validated['image'] = $img;
+        }
+        unset($validated['image_file']);
 
         Product::create($validated);
 
@@ -144,9 +205,17 @@ class OwnerController extends Controller
             'stock' => 'required|integer|min:0',
             'min_stock' => 'required|integer|min:0',
             'alcohol_content' => 'nullable|string|max:50',
-            'image' => 'nullable|url|max:500',
+            'image' => 'nullable|string|max:2000',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'description' => 'nullable|string',
         ]);
+
+        if ($img = $this->processImageUpload($request)) {
+            $validated['image'] = $img;
+        } else {
+            unset($validated['image']);
+        }
+        unset($validated['image_file']);
 
         $product->update($validated);
 
@@ -177,11 +246,12 @@ class OwnerController extends Controller
             'capacity' => 'required|integer|min:1',
             'facilities' => 'nullable|string',
             'description' => 'nullable|string',
+            'image' => 'nullable|url|max:2000',
             'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $validated['image'] = $request->file('image_file')->store('rooms', 'public');
+        if ($img = $this->processImageUpload($request)) {
+            $validated['image'] = $img;
         }
         unset($validated['image_file']);
 
@@ -200,14 +270,14 @@ class OwnerController extends Controller
             'capacity' => 'required|integer|min:1',
             'facilities' => 'nullable|string',
             'description' => 'nullable|string',
+            'image' => 'nullable|url|max:2000',
             'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        if ($request->hasFile('image_file')) {
-            if ($room->image && !str_starts_with($room->image, 'http') && Storage::disk('public')->exists($room->image)) {
-                Storage::disk('public')->delete($room->image);
-            }
-            $validated['image'] = $request->file('image_file')->store('rooms', 'public');
+        if ($img = $this->processImageUpload($request)) {
+            $validated['image'] = $img;
+        } else {
+            unset($validated['image']);
         }
         unset($validated['image_file']);
 
@@ -230,12 +300,13 @@ class OwnerController extends Controller
             'discount_text' => 'nullable|string|max:100',
             'description' => 'required|string',
             'terms' => 'nullable|string',
+            'image' => 'nullable|url|max:2000',
             'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $validated['is_active'] = $request->boolean('is_active', true);
-        if ($request->hasFile('image_file')) {
-            $validated['image'] = $request->file('image_file')->store('promos', 'public');
+        if ($img = $this->processImageUpload($request)) {
+            $validated['image'] = $img;
         }
         unset($validated['image_file']);
 
@@ -252,15 +323,15 @@ class OwnerController extends Controller
             'discount_text' => 'nullable|string|max:100',
             'description' => 'required|string',
             'terms' => 'nullable|string',
+            'image' => 'nullable|url|max:2000',
             'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $validated['is_active'] = $request->boolean('is_active');
-        if ($request->hasFile('image_file')) {
-            if ($promo->image && !str_starts_with($promo->image, 'http') && Storage::disk('public')->exists($promo->image)) {
-                Storage::disk('public')->delete($promo->image);
-            }
-            $validated['image'] = $request->file('image_file')->store('promos', 'public');
+        if ($img = $this->processImageUpload($request)) {
+            $validated['image'] = $img;
+        } else {
+            unset($validated['image']);
         }
         unset($validated['image_file']);
 
@@ -279,9 +350,6 @@ class OwnerController extends Controller
     public function deletePromo($id)
     {
         $promo = Promo::findOrFail($id);
-        if ($promo->image && !str_starts_with($promo->image, 'http') && Storage::disk('public')->exists($promo->image)) {
-            Storage::disk('public')->delete($promo->image);
-        }
         $promo->delete();
         return back()->with('success', 'Promo berhasil dihapus.');
     }

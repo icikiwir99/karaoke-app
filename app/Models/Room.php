@@ -72,7 +72,7 @@ class Room extends Model
             return str_replace('/upload/', '/upload/w_800,h_450,c_fill,q_auto,f_auto/', $this->image);
         }
 
-        if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://') || str_starts_with($this->image, '/')) {
+        if (str_starts_with($this->image, 'data:image') || str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://') || str_starts_with($this->image, '/')) {
             return $this->image;
         }
 

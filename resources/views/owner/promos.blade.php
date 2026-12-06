@@ -128,6 +128,8 @@
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Foto / Banner Promo (Opsional)</label>
                 <input type="file" name="image_file" accept="image/*"
                     class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600/30 file:text-purple-300 hover:file:bg-purple-600/50 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                <input type="url" name="image" placeholder="Atau masukkan URL gambar (https://...)"
+                    class="mt-2 w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
                 <span class="text-[10px] text-slate-500 mt-1 block">Format JPG/PNG/WebP maksimal 5 MB. Rasio ideal 16:9.</span>
             </div>
 
@@ -199,6 +201,8 @@
                 </div>
                 <input type="file" name="image_file" id="edit_promo_file" accept="image/*"
                     class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                <input type="url" name="image" id="edit_promo_image_url" placeholder="Atau masukkan URL gambar (https://...)"
+                    class="mt-2 w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
             </div>
 
             <div>
@@ -244,6 +248,7 @@
         document.getElementById('edit_promo_terms').value = promo.terms || '';
         document.getElementById('edit_promo_active').checked = !!promo.is_active;
         document.getElementById('edit_promo_file').value = '';
+        document.getElementById('edit_promo_image_url').value = (promo.image && promo.image.startsWith('http')) ? promo.image : '';
 
         const wrap = document.getElementById('edit_promo_preview_wrap');
         const img = document.getElementById('edit_promo_preview');
