@@ -448,7 +448,10 @@
             // Update link WhatsApp Kasir secara real-time sesuai isi form (atau template standar bila belum diisi)
             const waBtn = document.getElementById('wa-direct-btn');
             if (waBtn) {
-                const cashierWa = @json(preg_replace('/[^0-9]/', '', config('services.whatsapp.cashier_number', '6281274241875')));
+                @php
+                    $cleanCashierWa = preg_replace('/[^0-9]/', '', config('services.whatsapp.cashier_number', '6281274241875'));
+                @endphp
+                const cashierWa = @json($cleanCashierWa);
                 const customerName = (document.querySelector('input[name="customer_name"]')?.value || '').trim();
                 const roomText = roomSelector.value ? roomSelector.options[roomSelector.selectedIndex].text.trim() : '';
                 const pkgText = packageSelector.value ? packageSelector.options[packageSelector.selectedIndex].text.trim() : '';
