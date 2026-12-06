@@ -102,10 +102,9 @@ class DatabaseSeeder extends Seeder
                 'type' => 'large',
                 'price_per_hour' => 240000,
                 'capacity' => 16,
-                'status' => 'blocked',
+                'status' => 'available',
                 'facilities' => '75" 4K Smart TV + Dual Screen, Bose Professional Sound, 4 Wireless Mic, LED Moving Head, Meja, Sofa, Asbak Rokok, AC, Private Restroom',
                 'description' => 'Kamar besar berkapasitas 16 orang cocok untuk pesta kantor atau ulang tahun keluarga.',
-                'block_reason' => 'Perawatan berkala perangkat sound system dan sofa',
             ],
             [
                 'room_number' => 'VIP-01',

@@ -96,7 +96,7 @@ class CustomerController extends Controller
         $selectedRoomId = $request->query('room_id');
         $selectedPackageId = $request->query('package_id');
 
-        $rooms = Room::where('status', '!=', 'blocked')->get();
+        $rooms = Room::orderBy('id')->get();
         $packages = Package::with(['items.product'])->active()->get();
         $companions = Companion::where('status', '!=', 'off')->get();
         $products = Product::active()->where('stock', '>', 0)->get()->groupBy('category');

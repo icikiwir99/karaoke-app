@@ -88,8 +88,12 @@
                                 </option>
                             @endforeach
                         </select>
-                        <div id="room-preview-box" class="hidden mt-3 aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center">
-                            <img id="room-preview-img" src="" alt="Preview Kamar" class="object-cover w-full h-full">
+                        <div id="room-preview-box" class="mt-3 aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+                            <img id="room-preview-img" src="" alt="Preview Kamar" class="hidden object-cover w-full h-full">
+                            <div id="room-preview-placeholder" class="w-full h-full flex flex-col items-center justify-center text-slate-400 p-4 text-center">
+                                <i class="fa-solid fa-door-open text-2xl text-purple-400 mb-2"></i>
+                                <span id="room-preview-placeholder-text" class="text-xs">Pilih kamar karaoke di atas untuk melihat tampilan ruangan</span>
+                            </div>
                         </div>
                     </div>
 
@@ -492,17 +496,25 @@
         }
 
         function updateRoomPreview() {
-            const box = document.getElementById('room-preview-box');
             const img = document.getElementById('room-preview-img');
-            if (!box || !img) return;
+            const placeholder = document.getElementById('room-preview-placeholder');
+            const placeholderText = document.getElementById('room-preview-placeholder-text');
+            if (!img || !placeholder) return;
             const opt = roomSelector.options[roomSelector.selectedIndex];
             const imgUrl = opt ? (opt.getAttribute('data-image') || '') : '';
             if (imgUrl) {
                 img.src = imgUrl;
-                box.classList.remove('hidden');
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
             } else {
                 img.src = '';
-                box.classList.add('hidden');
+                img.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                if (placeholderText) {
+                    placeholderText.textContent = roomSelector.value
+                        ? 'Foto ruangan belum tersedia untuk kamar ini'
+                        : 'Pilih kamar karaoke di atas untuk melihat tampilan ruangan';
+                }
             }
         }
 
