@@ -78,6 +78,13 @@ Route::prefix('owner')->name('owner.')->middleware(['role:owner'])->group(functi
     Route::put('/rooms/{id}', [OwnerController::class, 'updateRoom'])->name('rooms.update');
     Route::post('/rooms/{id}/block', [OwnerController::class, 'toggleRoomBlock'])->name('rooms.block');
 
+    // Master Data Promos
+    Route::get('/promos', [OwnerController::class, 'promos'])->name('promos');
+    Route::post('/promos', [OwnerController::class, 'storePromo'])->name('promos.store');
+    Route::put('/promos/{id}', [OwnerController::class, 'updatePromo'])->name('promos.update');
+    Route::post('/promos/{id}/toggle', [OwnerController::class, 'togglePromoStatus'])->name('promos.toggle');
+    Route::delete('/promos/{id}', [OwnerController::class, 'deletePromo'])->name('promos.delete');
+
     // Master Data Packages (Bundling)
     Route::get('/packages', [OwnerController::class, 'packages'])->name('packages');
     Route::post('/packages', [OwnerController::class, 'storePackage'])->name('packages.store');

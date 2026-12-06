@@ -7,7 +7,7 @@
     <!-- Breadcrumb & Header -->
     <div class="mb-10 text-center max-w-3xl mx-auto">
         <span class="text-xs font-bold uppercase tracking-wider text-purple-400">PILIHAN TIPE RUANGAN</span>
-        <h1 class="text-3xl sm:text-5xl font-black text-white mt-1">Katalog Kamar Karaoke & Lounge</h1>
+        <h1 class="text-3xl sm:text-5xl font-black text-white mt-1">Katalog Kamar Karaoke &amp; Lounge</h1>
         <p class="text-sm text-slate-400 mt-3 leading-relaxed">
             Seluruh kamar kami dirancang dengan akustik kedap suara berkualitas studio, pencahayaan LED ambiens dinamis, serta sound system profesional dari JBL, Bose, dan Meyer Sound.
         </p>
@@ -44,32 +44,50 @@
                             <div class="bg-[#0c1222] border border-slate-800 rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all flex flex-col justify-between group shadow-xl">
                                 <div>
                                     <!-- Image / Visual Banner -->
-                                    <div class="h-44 bg-gradient-to-tr from-slate-900 via-slate-800 to-purple-950 flex flex-col items-center justify-center p-6 relative overflow-hidden">
-                                        <div class="w-16 h-16 rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-2 group-hover:scale-110 transition-transform">
-                                            <i class="fa-solid fa-door-open text-2xl"></i>
-                                        </div>
-                                        <span class="text-xl font-black text-white font-mono tracking-wider">{{ $room->room_number }}</span>
-                                        <span class="text-xs text-purple-300 font-semibold">{{ $room->name }}</span>
-
-                                        <!-- Status Badge -->
-                                        <div class="absolute top-3 right-3">
-                                            @if($room->status === 'available')
-                                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                                                    Ready / Available
-                                                </span>
-                                            @elseif($room->status === 'occupied')
-                                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-400 border border-rose-500/30">
-                                                    Sedang Digunakan
-                                                </span>
-                                            @elseif($room->status === 'cleaning')
-                                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-                                                    Pembersihan
-                                                </span>
+                                    <div class="p-4 pb-0">
+                                        <div class="aspect-video w-full overflow-hidden rounded-xl bg-gradient-to-tr from-slate-900 via-slate-800 to-purple-950 relative flex items-center justify-center">
+                                            @if($room->image_url)
+                                                <img src="{{ $room->image_url }}" alt="{{ $room->name ?? $room->room_number }}" loading="lazy"
+                                                    class="object-cover w-full h-full"
+                                                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                                                <div class="hidden w-full h-full flex flex-col items-center justify-center p-4">
+                                                    <div class="w-12 h-12 rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-1.5">
+                                                        <i class="fa-solid fa-door-open text-xl"></i>
+                                                    </div>
+                                                </div>
                                             @else
-                                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-500/20 text-slate-400 border border-slate-500/30">
-                                                    Maintenance
-                                                </span>
+                                                <div class="w-full h-full flex flex-col items-center justify-center p-4">
+                                                    <div class="w-12 h-12 rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-1.5 group-hover:scale-110 transition-transform">
+                                                        <i class="fa-solid fa-door-open text-xl"></i>
+                                                    </div>
+                                                </div>
                                             @endif
+
+                                            <div class="z-10 absolute bottom-2.5 left-2.5 bg-slate-950/80 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-slate-700/70">
+                                                <span class="text-sm font-black text-white font-mono tracking-wider">{{ $room->room_number }}</span>
+                                                <span class="text-[11px] text-purple-300 font-semibold ml-1.5">{{ $room->name }}</span>
+                                            </div>
+
+                                            <!-- Status Badge -->
+                                            <div class="z-10 absolute top-2.5 right-2.5">
+                                                @if($room->status === 'available')
+                                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/90 text-slate-950">
+                                                        Ready
+                                                    </span>
+                                                @elseif($room->status === 'occupied')
+                                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-500/90 text-white">
+                                                        Digunakan
+                                                    </span>
+                                                @elseif($room->status === 'cleaning')
+                                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-cyan-500/90 text-slate-950">
+                                                        Cleaning
+                                                    </span>
+                                                @else
+                                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-700/90 text-slate-200">
+                                                        Maintenance
+                                                    </span>
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
 
@@ -118,4 +136,3 @@
     </div>
 </div>
 @endsection
-

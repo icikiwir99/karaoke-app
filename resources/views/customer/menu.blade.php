@@ -71,18 +71,18 @@
                 <div class="bg-[#0c1222] border border-slate-800 rounded-2xl p-5 hover:border-purple-500/40 transition-all flex flex-col justify-between group shadow-xl">
                     <div>
                         <!-- Icon Card Header -->
-                        <div class="w-full h-36 rounded-xl bg-gradient-to-tr from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center mb-4 relative overflow-hidden">
+                        <div class="aspect-square w-full bg-white rounded-xl overflow-hidden flex items-center justify-center p-3 mb-4 relative">
                             @php
                                 $placeholderIcon = match($product->category) {
-                                    'alcohol' => 'fa-wine-bottle text-amber-400/40 group-hover:text-amber-400',
-                                    'food' => 'fa-burger text-purple-400/40 group-hover:text-purple-400',
-                                    default => 'fa-glass-water text-cyan-400/40 group-hover:text-cyan-400',
+                                    'alcohol' => 'fa-wine-bottle text-slate-400',
+                                    'food' => 'fa-burger text-slate-400',
+                                    default => 'fa-glass-water text-slate-400',
                                 };
                             @endphp
 
                             @if($product->image_url)
                                 <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy"
-                                    class="w-full h-full object-cover"
+                                    class="object-contain w-full h-full"
                                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                                 <i class="hidden fa-solid {{ $placeholderIcon }} text-5xl group-hover:scale-110 transition-all"></i>
                             @else
@@ -90,12 +90,12 @@
                             @endif
 
                             @if($product->category === 'alcohol' && $product->alcohol_content)
-                                <span class="z-10 absolute top-2 right-2 bg-amber-500/20 border border-amber-500/40 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold backdrop-blur-sm">
+                                <span class="z-10 absolute top-2 right-2 bg-slate-950/85 border border-amber-500/40 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold backdrop-blur-sm">
                                     {{ $product->alcohol_content }}
                                 </span>
                             @endif
 
-                            <span class="z-10 absolute bottom-2 left-2 bg-slate-950/80 border border-slate-800 text-[9px] uppercase tracking-wider font-bold text-slate-400 px-2 py-0.5 rounded">
+                            <span class="z-10 absolute bottom-2 left-2 bg-slate-950/85 border border-slate-800 text-[9px] uppercase tracking-wider font-bold text-slate-300 px-2 py-0.5 rounded">
                                 Satuan: {{ ucfirst($product->unit) }}
                             </span>
                         </div>

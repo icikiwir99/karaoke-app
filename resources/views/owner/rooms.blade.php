@@ -25,6 +25,7 @@
             <table class="w-full text-left text-xs text-slate-300">
                 <thead class="bg-slate-900/80 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-800">
                     <tr>
+                        <th class="py-3 px-4">Foto</th>
                         <th class="py-3 px-4">No. Kamar</th>
                         <th class="py-3 px-4">Nama Kamar</th>
                         <th class="py-3 px-4">Tipe & Kapasitas</th>
@@ -37,6 +38,22 @@
                 <tbody class="divide-y divide-slate-800/60">
                     @foreach($rooms as $room)
                         <tr class="hover:bg-slate-900/40 transition-colors">
+                            <td class="py-3.5 px-4">
+                                <div class="aspect-video w-20 overflow-hidden rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center">
+                                    @if($room->image_url)
+                                        <img src="{{ $room->image_url }}" alt="{{ $room->name ?? $room->room_number }}" loading="lazy"
+                                            class="object-cover w-full h-full"
+                                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                                        <div class="hidden w-full h-full flex items-center justify-center text-slate-500 text-xs">
+                                            <i class="fa-solid fa-door-open"></i>
+                                        </div>
+                                    @else
+                                        <div class="w-full h-full flex items-center justify-center text-slate-500 text-xs">
+                                            <i class="fa-solid fa-door-open"></i>
+                                        </div>
+                                    @endif
+                                </div>
+                            </td>
                             <td class="py-3.5 px-4 font-mono font-black text-amber-400 text-sm">{{ $room->room_number }}</td>
                             <td class="py-3.5 px-4 font-bold text-white">{{ $room->name }}</td>
                             <td class="py-3.5 px-4">
@@ -73,7 +90,7 @@
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-2">
                                     <!-- Edit Button -->
-                                    <button type="button" onclick="openEditRoomModal({{ json_encode($room) }})"
+                                    <button type="button" onclick="openEditRoomModal({{ json_encode(array_merge($room->toArray(), ['image_url' => $room->image_url])) }})"
                                         class="p-1.5 bg-slate-800 hover:bg-slate-700 text-purple-400 rounded-lg text-xs transition-all" title="Edit Data Kamar">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </button>
@@ -119,7 +136,7 @@
             <h3 class="text-xl font-black text-white mt-0.5">Tambah Kamar Baru</h3>
         </div>
 
-        <form method="POST" action="{{ route('owner.rooms.store') }}" class="space-y-4">
+        <form method="POST" action="{{ route('owner.rooms.store') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div class="grid grid-cols-2 gap-3">
                 <div>
@@ -164,6 +181,21 @@
             </div>
 
             <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Foto Ruangan (Opsional)</label>
+                <input type="file" name="image_file" accept="image/*"
+                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Ganti Foto Ruangan (Opsional)</label>
+                <div id="edit_room_preview_wrap" class="hidden aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 mb-2">
+                    <img id="edit_room_preview" src="" alt="Preview Kamar" class="object-cover w-full h-full">
+                </div>
+                <input type="file" name="image_file" id="edit_room_file" accept="image/*"
+                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600/30 file:text-purple-300 hover:file:bg-purple-600/50 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+            </div>
+
+            <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Deskripsi Ruangan</label>
                 <textarea name="description" rows="2" placeholder="Keterangan tema interior kamar..."
                     class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
@@ -190,7 +222,7 @@
             <h3 class="text-xl font-black text-white mt-0.5">Perbarui Data Kamar</h3>
         </div>
 
-        <form method="POST" id="editRoomForm" class="space-y-4">
+        <form method="POST" id="editRoomForm" enctype="multipart/form-data" class="space-y-4">
             @csrf
             @method('PUT')
 
@@ -234,6 +266,21 @@
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Fasilitas (Pisahkan Koma)</label>
                 <input type="text" name="facilities" id="edit_room_facilities"
                     class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Foto Ruangan (Opsional)</label>
+                <input type="file" name="image_file" accept="image/*"
+                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Ganti Foto Ruangan (Opsional)</label>
+                <div id="edit_room_preview_wrap" class="hidden aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 mb-2">
+                    <img id="edit_room_preview" src="" alt="Preview Kamar" class="object-cover w-full h-full">
+                </div>
+                <input type="file" name="image_file" id="edit_room_file" accept="image/*"
+                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600/30 file:text-purple-300 hover:file:bg-purple-600/50 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
             </div>
 
             <div>
@@ -300,6 +347,18 @@
         document.getElementById('edit_room_price').value = room.price_per_hour;
         document.getElementById('edit_room_facilities').value = room.facilities || '';
         document.getElementById('edit_room_description').value = room.description || '';
+        document.getElementById('edit_room_file').value = '';
+
+        const roomWrap = document.getElementById('edit_room_preview_wrap');
+        const roomImg = document.getElementById('edit_room_preview');
+        if (room.image_url) {
+            roomImg.src = room.image_url;
+            roomWrap.classList.remove('hidden');
+        } else {
+            roomImg.src = '';
+            roomWrap.classList.add('hidden');
+        }
+
         openModal('editRoomModal');
     }
 

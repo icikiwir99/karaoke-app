@@ -18,6 +18,21 @@
         @foreach($promos as $promo)
             <div class="bg-[#0c1222] border border-purple-500/20 hover:border-purple-500/50 rounded-3xl p-8 flex flex-col justify-between shadow-2xl transition-all group">
                 <div>
+                    <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 mb-5 flex items-center justify-center">
+                        @if($promo->image_url)
+                            <img src="{{ $promo->image_url }}" alt="{{ $promo->title }}" loading="lazy"
+                                class="object-cover w-full h-full"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full flex items-center justify-center text-purple-400/50 text-4xl">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                        @else
+                            <div class="w-full h-full flex items-center justify-center text-purple-400/50 text-4xl">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                        @endif
+                    </div>
+
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
                             {{ $promo->badge ?? 'PROMO EKSKLUSIF' }}

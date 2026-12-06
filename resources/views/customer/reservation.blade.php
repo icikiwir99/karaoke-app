@@ -81,13 +81,16 @@
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Pilih Kamar Karaoke *</label>
                         <select name="room_id" id="room-selector" required
                             class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:border-purple-500">
-                            <option value="" data-price="0">-- Pilih Ruangan Kamar --</option>
+                            <option value="" data-price="0" data-image="">-- Pilih Ruangan Kamar --</option>
                             @foreach($rooms as $room)
-                                <option value="{{ $room->id }}" data-price="{{ $room->price_per_hour }}" data-type="{{ $room->type }}" {{ (string) old('room_id', $selectedRoomId) === (string) $room->id ? 'selected' : '' }}>
+                                <option value="{{ $room->id }}" data-price="{{ $room->price_per_hour }}" data-type="{{ $room->type }}" data-image="{{ $room->image_url ?? '' }}" {{ (string) old('room_id', $selectedRoomId) === (string) $room->id ? 'selected' : '' }}>
                                     {{ $room->room_number }} - {{ $room->name }} ({{ ucfirst($room->type) }}, Max {{ $room->capacity }} Org) - {{ $room->formatted_price }}/Jam
                                 </option>
                             @endforeach
                         </select>
+                        <div id="room-preview-box" class="hidden mt-3 aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+                            <img id="room-preview-img" src="" alt="Preview Kamar" class="object-cover w-full h-full">
+                        </div>
                     </div>
 
                     <!-- Date, Time & Duration -->
@@ -202,16 +205,16 @@
                                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3">
                                     @foreach($products['alcohol'] as $prod)
                                         <div class="p-2.5 bg-slate-900/80 border border-slate-800 rounded-xl flex flex-col text-xs">
-                                            <div class="aspect-square w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800 mb-2.5 flex items-center justify-center">
+                                            <div class="aspect-square w-full bg-white rounded-xl overflow-hidden flex items-center justify-center p-3 mb-2.5">
                                                 @if($prod->image_url)
                                                     <img src="{{ $prod->image_url }}" alt="{{ $prod->name }}" loading="lazy"
-                                                        class="w-full h-full object-cover"
+                                                        class="object-contain w-full h-full"
                                                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                                                    <div class="hidden w-full h-full flex items-center justify-center text-amber-400/60 text-2xl">
+                                                    <div class="hidden w-full h-full flex items-center justify-center text-slate-400 text-2xl">
                                                         <i class="fa-solid fa-martini-glass-citrus"></i>
                                                     </div>
                                                 @else
-                                                    <div class="w-full h-full flex items-center justify-center text-amber-400/60 text-2xl">
+                                                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-2xl">
                                                         <i class="fa-solid fa-martini-glass-citrus"></i>
                                                     </div>
                                                 @endif
@@ -238,16 +241,16 @@
                                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3">
                                     @foreach($products['food'] as $prod)
                                         <div class="p-2.5 bg-slate-900/80 border border-slate-800 rounded-xl flex flex-col text-xs">
-                                            <div class="aspect-square w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-800 mb-2.5 flex items-center justify-center">
+                                            <div class="aspect-square w-full bg-white rounded-xl overflow-hidden flex items-center justify-center p-3 mb-2.5">
                                                 @if($prod->image_url)
                                                     <img src="{{ $prod->image_url }}" alt="{{ $prod->name }}" loading="lazy"
-                                                        class="w-full h-full object-cover"
+                                                        class="object-contain w-full h-full"
                                                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                                                    <div class="hidden w-full h-full flex items-center justify-center text-purple-400/60 text-2xl">
+                                                    <div class="hidden w-full h-full flex items-center justify-center text-slate-400 text-2xl">
                                                         <i class="fa-solid fa-utensils"></i>
                                                     </div>
                                                 @else
-                                                    <div class="w-full h-full flex items-center justify-center text-purple-400/60 text-2xl">
+                                                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-2xl">
                                                         <i class="fa-solid fa-utensils"></i>
                                                     </div>
                                                 @endif
@@ -488,7 +491,23 @@
             lcContainer.classList.toggle('hidden', !lcToggle.checked);
         }
 
+        function updateRoomPreview() {
+            const box = document.getElementById('room-preview-box');
+            const img = document.getElementById('room-preview-img');
+            if (!box || !img) return;
+            const opt = roomSelector.options[roomSelector.selectedIndex];
+            const imgUrl = opt ? (opt.getAttribute('data-image') || '') : '';
+            if (imgUrl) {
+                img.src = imgUrl;
+                box.classList.remove('hidden');
+            } else {
+                img.src = '';
+                box.classList.add('hidden');
+            }
+        }
+
         function onAnyChange() {
+            updateRoomPreview();
             syncLcInputs();
             calculateTotal();
         }

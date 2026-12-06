@@ -60,6 +60,20 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach($promos as $promo)
             <div class="bg-gradient-to-b from-[#121a2d] to-[#0c1222] border border-purple-500/20 hover:border-purple-500/50 rounded-2xl p-6 shadow-xl transition-all hover:-translate-y-1 group">
+                <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 mb-4 flex items-center justify-center">
+                    @if($promo->image_url)
+                        <img src="{{ $promo->image_url }}" alt="{{ $promo->title }}" loading="lazy"
+                            class="object-cover w-full h-full"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full flex items-center justify-center text-purple-400/50 text-3xl">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                    @else
+                        <div class="w-full h-full flex items-center justify-center text-purple-400/50 text-3xl">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                    @endif
+                </div>
                 <div class="flex items-center justify-between mb-4">
                     <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
                         {{ $promo->badge ?? 'PROMO KHUSUS' }}
@@ -100,11 +114,20 @@
         @endphp
 
         @foreach($types as $typeKey => $t)
+            @php
+                $sampleRoom = $rooms->first(fn($r) => $r->type === $typeKey && !empty($r->image_url));
+            @endphp
             <div class="bg-[#0c1222] border border-slate-800 rounded-2xl overflow-hidden hover:border-purple-500/40 transition-all hover:shadow-2xl hover:shadow-purple-900/20 flex flex-col justify-between group">
                 <div class="p-6">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr {{ $t['color'] }} flex items-center justify-center text-white mb-4 shadow-lg">
-                        <i class="fa-solid {{ $t['icon'] }} text-lg"></i>
-                    </div>
+                    @if($sampleRoom)
+                        <div class="aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 mb-4">
+                            <img src="{{ $sampleRoom->image_url }}" alt="{{ $t['name'] }}" loading="lazy" class="object-cover w-full h-full">
+                        </div>
+                    @else
+                        <div class="aspect-video w-full overflow-hidden rounded-xl bg-gradient-to-tr {{ $t['color'] }} flex items-center justify-center text-white mb-4 shadow-lg">
+                            <i class="fa-solid {{ $t['icon'] }} text-3xl"></i>
+                        </div>
+                    @endif
                     <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Kapasitas {{ $t['cap'] }}</span>
                     <h3 class="text-xl font-bold text-white mt-1 group-hover:text-amber-300 transition-colors">{{ $t['name'] }}</h3>
                     <p class="text-xs text-slate-400 mt-2 leading-relaxed">
@@ -192,17 +215,17 @@
         @foreach($featuredAlcohol as $alc)
             <div class="bg-[#0c1222] border border-slate-800 rounded-2xl p-5 hover:border-amber-500/40 transition-all flex flex-col justify-between group">
                 <div>
-                    <div class="w-full h-36 rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 flex items-center justify-center mb-4 relative overflow-hidden">
+                    <div class="aspect-square w-full bg-white rounded-xl overflow-hidden flex items-center justify-center p-3 mb-4 relative">
                         @if($alc->image_url)
                             <img src="{{ $alc->image_url }}" alt="{{ $alc->name }}" loading="lazy"
-                                class="w-full h-full object-cover"
+                                class="object-contain w-full h-full"
                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                            <i class="hidden fa-solid fa-wine-bottle text-5xl text-amber-400/40 group-hover:scale-110 group-hover:text-amber-400 transition-all"></i>
+                            <i class="hidden fa-solid fa-wine-bottle text-5xl text-slate-400 group-hover:scale-110 transition-all"></i>
                         @else
-                            <i class="fa-solid fa-wine-bottle text-5xl text-amber-400/40 group-hover:scale-110 group-hover:text-amber-400 transition-all"></i>
+                            <i class="fa-solid fa-wine-bottle text-5xl text-slate-400 group-hover:scale-110 transition-all"></i>
                         @endif
                         @if($alc->alcohol_content)
-                            <span class="z-10 absolute top-2 right-2 bg-slate-950/80 border border-slate-700 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold">
+                            <span class="z-10 absolute top-2 right-2 bg-slate-950/85 border border-slate-700 text-[10px] text-amber-300 px-2 py-0.5 rounded font-mono font-bold">
                                 {{ $alc->alcohol_content }}
                             </span>
                         @endif

@@ -7,6 +7,7 @@ use App\Models\Companion;
 use App\Models\Package;
 use App\Models\PackageItem;
 use App\Models\Product;
+use App\Models\Promo;
 use App\Models\Room;
 use App\Models\Sale;
 use App\Models\SaleItem;
@@ -16,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Storage;
 
 class OwnerController extends Controller
 {
@@ -175,7 +177,13 @@ class OwnerController extends Controller
             'capacity' => 'required|integer|min:1',
             'facilities' => 'nullable|string',
             'description' => 'nullable|string',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
+
+        if ($request->hasFile('image_file')) {
+            $validated['image'] = $request->file('image_file')->store('rooms', 'public');
+        }
+        unset($validated['image_file']);
 
         Room::create($validated);
         return back()->with('success', "Kamar {$validated['room_number']} berhasil ditambahkan!");
@@ -192,10 +200,90 @@ class OwnerController extends Controller
             'capacity' => 'required|integer|min:1',
             'facilities' => 'nullable|string',
             'description' => 'nullable|string',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
+
+        if ($request->hasFile('image_file')) {
+            if ($room->image && !str_starts_with($room->image, 'http') && Storage::disk('public')->exists($room->image)) {
+                Storage::disk('public')->delete($room->image);
+            }
+            $validated['image'] = $request->file('image_file')->store('rooms', 'public');
+        }
+        unset($validated['image_file']);
 
         $room->update($validated);
         return back()->with('success', "Kamar {$room->room_number} berhasil diperbarui!");
+    }
+
+    // Master Data Promos
+    public function promos()
+    {
+        $promos = Promo::orderByDesc('is_active')->orderByDesc('id')->get();
+        return view('owner.promos', compact('promos'));
+    }
+
+    public function storePromo(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'badge' => 'nullable|string|max:50',
+            'discount_text' => 'nullable|string|max:100',
+            'description' => 'required|string',
+            'terms' => 'nullable|string',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ]);
+
+        $validated['is_active'] = $request->boolean('is_active', true);
+        if ($request->hasFile('image_file')) {
+            $validated['image'] = $request->file('image_file')->store('promos', 'public');
+        }
+        unset($validated['image_file']);
+
+        Promo::create($validated);
+        return back()->with('success', "Promo {$validated['title']} berhasil ditambahkan!");
+    }
+
+    public function updatePromo(Request $request, $id)
+    {
+        $promo = Promo::findOrFail($id);
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'badge' => 'nullable|string|max:50',
+            'discount_text' => 'nullable|string|max:100',
+            'description' => 'required|string',
+            'terms' => 'nullable|string',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ]);
+
+        $validated['is_active'] = $request->boolean('is_active');
+        if ($request->hasFile('image_file')) {
+            if ($promo->image && !str_starts_with($promo->image, 'http') && Storage::disk('public')->exists($promo->image)) {
+                Storage::disk('public')->delete($promo->image);
+            }
+            $validated['image'] = $request->file('image_file')->store('promos', 'public');
+        }
+        unset($validated['image_file']);
+
+        $promo->update($validated);
+        return back()->with('success', "Promo {$promo->title} berhasil diperbarui!");
+    }
+
+    public function togglePromoStatus($id)
+    {
+        $promo = Promo::findOrFail($id);
+        $promo->update(['is_active' => !$promo->is_active]);
+        $statusText = $promo->is_active ? 'diaktifkan' : 'dinonaktifkan';
+        return back()->with('success', "Promo {$promo->title} berhasil {$statusText}!");
+    }
+
+    public function deletePromo($id)
+    {
+        $promo = Promo::findOrFail($id);
+        if ($promo->image && !str_starts_with($promo->image, 'http') && Storage::disk('public')->exists($promo->image)) {
+            Storage::disk('public')->delete($promo->image);
+        }
+        $promo->delete();
+        return back()->with('success', 'Promo berhasil dihapus.');
     }
 
     // Manual Override / Owner's Privilege: Hold / Block Room

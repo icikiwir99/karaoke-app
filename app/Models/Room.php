@@ -62,23 +62,20 @@ class Room extends Model
         return 'Rp ' . number_format($this->price_per_hour, 0, ',', '.');
     }
 
-    public function getImageUrlAttribute(): string
+    public function getImageUrlAttribute(): ?string
     {
-        if (!empty($this->image)) {
-            if (str_starts_with($this->image, 'http') || str_starts_with($this->image, '/')) {
-                return $this->image;
-            }
-            return asset('storage/' . $this->image);
+        if (empty($this->image)) {
+            return null;
         }
 
-        // Curated high quality room photos by room type
-        $defaults = [
-            'small' => 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80',
-            'medium' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
-            'large' => 'https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?auto=format&fit=crop&w=800&q=80',
-            'vip' => 'https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80',
-        ];
+        if (str_contains($this->image, 'res.cloudinary.com') && str_contains($this->image, '/upload/')) {
+            return str_replace('/upload/', '/upload/w_800,h_450,c_fill,q_auto,f_auto/', $this->image);
+        }
 
-        return $defaults[$this->type] ?? 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80';
+        if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://') || str_starts_with($this->image, '/')) {
+            return $this->image;
+        }
+
+        return asset('storage/' . $this->image);
     }
 }

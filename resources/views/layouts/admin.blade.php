@@ -154,6 +154,10 @@
                                 <i class="fa-solid fa-box-open w-6 text-sm {{ request()->routeIs('owner.packages*') ? 'text-slate-950' : 'text-amber-400' }}"></i>
                                 <span>Paket Bundling VIP</span>
                             </a>
+                            <a href="{{ route('owner.promos') }}" class="flex items-center px-3 py-2.5 text-xs font-semibold rounded-xl transition-all {{ request()->routeIs('owner.promos*') ? 'bg-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+                                <i class="fa-solid fa-tags w-6 text-sm {{ request()->routeIs('owner.promos*') ? 'text-slate-950' : 'text-amber-400' }}"></i>
+                                <span>Kelola Promo</span>
+                            </a>
                             <a href="{{ route('owner.companions') }}" class="flex items-center px-3 py-2.5 text-xs font-semibold rounded-xl transition-all {{ request()->routeIs('owner.companions*') ? 'bg-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                                 <i class="fa-solid fa-clipboard-user w-6 text-sm {{ request()->routeIs('owner.companions*') ? 'text-slate-950' : 'text-amber-400' }}"></i>
                                 <span>Kinerja & Komisi LC</span>

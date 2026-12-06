@@ -61,10 +61,10 @@
                         <tr class="hover:bg-slate-900/40 transition-colors">
                             <td class="py-3.5 px-4 font-bold text-white">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg overflow-hidden bg-slate-900 border border-slate-800 shrink-0 flex items-center justify-center">
+                                    <div class="w-12 h-12 rounded-lg overflow-hidden bg-white border border-slate-700 shrink-0 flex items-center justify-center p-1">
                                         @if($p->image_url)
                                             <img src="{{ $p->image_url }}" alt="{{ $p->name }}" loading="lazy"
-                                                class="w-full h-full object-cover"
+                                                class="w-full h-full object-contain"
                                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                                             <div class="hidden w-full h-full flex items-center justify-center text-slate-500 text-xs">
                                                 <i class="fa-solid {{ $p->category === 'alcohol' ? 'fa-martini-glass-citrus' : 'fa-utensils' }}"></i>
