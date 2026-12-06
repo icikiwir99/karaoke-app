@@ -61,11 +61,35 @@
 <body class="bg-[#090d16] text-slate-100 flex flex-col min-h-screen antialiased selection:bg-purple-600 selection:text-white">
 
     <!-- Top Notification Banner -->
-    <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 text-xs py-2 px-4 border-b border-purple-500/20 text-center flex items-center justify-center space-x-2">
+    <div id="top-promo-banner" class="relative bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 text-xs py-2 pl-4 pr-10 border-b border-purple-500/20 text-center flex items-center justify-center space-x-2 transition-all duration-300 overflow-hidden">
         <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase border border-amber-500/30">HAPPY HOUR</span>
         <span>Diskon 50% Room Setiap Senin - Kamis (13.00 - 18.00 WIB)</span>
         <a href="{{ route('customer.promos') }}" class="underline hover:text-white font-medium ml-1">Lihat Promo &rarr;</a>
+        <button type="button" id="close-top-promo-btn" aria-label="Tutup banner promo"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
     </div>
+    <script>
+        (function() {
+            var banner = document.getElementById('top-promo-banner');
+            var btn = document.getElementById('close-top-promo-btn');
+            if (!banner) return;
+            if (sessionStorage.getItem('hy_hide_top_promo') === '1') {
+                banner.style.display = 'none';
+            }
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    sessionStorage.setItem('hy_hide_top_promo', '1');
+                    banner.style.opacity = '0';
+                    banner.style.maxHeight = '0';
+                    banner.style.paddingTop = '0';
+                    banner.style.paddingBottom = '0';
+                    setTimeout(function() { banner.style.display = 'none'; }, 300);
+                });
+            }
+        })();
+    </script>
 
     <!-- Main Navigation Bar -->
     <nav class="sticky top-0 z-50 bg-[#0c1222]/90 backdrop-blur-md border-b border-slate-800/80">

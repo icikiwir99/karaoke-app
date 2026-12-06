@@ -113,7 +113,7 @@ Berikut variabel environment utama yang digunakan aplikasi (isi nilai sesuai lin
 | `APP_ENV` | Lingkungan aplikasi (`local` / `production`) | `local` |
 | `APP_KEY` | Kunci enkripsi Laravel (hasil `php artisan key:generate`) | `base64:...` |
 | `APP_DEBUG` | Mode debug (`true` saat development, `false` di produksi) | `true` |
-| `APP_URL` | URL dasar aplikasi | `http://localhost:8000` |
+| `APP_URL` | URL dasar aplikasi | `https://hy-karaoke-lounge.vercel.app` |
 | `DB_CONNECTION` | Driver database (`mysql` atau `sqlite`) | `mysql` |
 | `DB_HOST` | Host server database | `127.0.0.1` |
 | `DB_PORT` | Port database | `3306` |
@@ -123,5 +123,5 @@ Berikut variabel environment utama yang digunakan aplikasi (isi nilai sesuai lin
 | `SESSION_DRIVER` | Driver sesi (`database` di lokal, `cookie` di Vercel) | `database` |
 | `CACHE_STORE` | Driver cache (`database` di lokal, `array` di Vercel) | `database` |
 | `FILESYSTEM_DISK` | Disk penyimpanan file | `local` |
-| `CLOUDINARY_CLOUD_NAME` | Nama cloud Cloudinary untuk upload gambar produk di panel Owner | `<cloud-name-anda>` |
-| `CLOUDINARY_UPLOAD_PRESET` | Nama *unsigned upload preset* Cloudinary | `<upload-preset-anda>` |
+| `CLOUDINARY_CLOUD_NAME` | Nama cloud Cloudinary untuk upload gambar produk di panel Owner | `exrpaj8t` |
+| `CLOUDINARY_UPLOAD_PRESET` | Nama *unsigned upload preset* Cloudinary | `karaoke-products` |

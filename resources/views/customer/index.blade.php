@@ -56,7 +56,18 @@
 </div>
 
 <!-- Special Promos Banner Section -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 mb-20 relative z-20">
+@if($promos->isNotEmpty())
+<div id="special-promos-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 mb-20 relative z-20 transition-all duration-300">
+    <div class="flex items-center justify-between mb-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+            <i class="fa-solid fa-fire mr-1"></i> Promo Spesial Saat Ini
+        </span>
+        <button type="button" id="close-special-promos-btn" aria-label="Tutup section promo"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white text-[11px] font-semibold transition-all">
+            <i class="fa-solid fa-xmark"></i>
+            <span>Tutup</span>
+        </button>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach($promos as $promo)
             <div class="bg-gradient-to-b from-[#121a2d] to-[#0c1222] border border-purple-500/20 hover:border-purple-500/50 rounded-2xl p-6 shadow-xl transition-all hover:-translate-y-1 group">
@@ -89,6 +100,25 @@
         @endforeach
     </div>
 </div>
+<script>
+    (function() {
+        var section = document.getElementById('special-promos-section');
+        var btn = document.getElementById('close-special-promos-btn');
+        if (!section) return;
+        if (sessionStorage.getItem('hy_hide_special_promos') === '1') {
+            section.style.display = 'none';
+        }
+        if (btn) {
+            btn.addEventListener('click', function() {
+                sessionStorage.setItem('hy_hide_special_promos', '1');
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(-8px)';
+                setTimeout(function() { section.style.display = 'none'; }, 300);
+            });
+        }
+    })();
+</script>
+@endif
 
 <!-- Room Categories Showcase -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
