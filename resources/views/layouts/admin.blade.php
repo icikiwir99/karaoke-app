@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel') - HY KAROKE AND LOUNGE POS & Management</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c1222' stroke='url(%23g)' stroke-width='4'/%3E%3Crect x='26' y='14' width='12' height='22' rx='6' fill='%23fbbf24'/%3E%3Cpath d='M20 30a12 12 0 0 0 24 0' fill='none' stroke='%23a855f7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 42v8M25 50h14' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v=2">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -68,11 +69,7 @@
             <!-- Sidebar Header / Logo -->
             <div class="h-20 flex items-center px-6 border-b border-slate-800/80 bg-[#090d16]/50">
                 <a href="{{ route('home') }}" class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-amber-400 p-[2px]">
-                        <div class="w-full h-full bg-[#0c1222] rounded-[10px] flex items-center justify-center">
-                            <i class="fa-solid fa-microphone-lines text-amber-400 text-base"></i>
-                        </div>
-                    </div>
+                    <img src="{{ asset('images/logo.png') }}?v=2" alt="HY Karaoke Logo" class="w-10 h-10 rounded-xl object-contain bg-[#0c1222] border border-amber-400/40 shrink-0">
                     <div>
                         <h1 class="text-sm font-black tracking-wide bg-gradient-to-r from-white via-slate-100 to-amber-300 bg-clip-text text-transparent">
                             HY KAROKE AND LOUNGE
