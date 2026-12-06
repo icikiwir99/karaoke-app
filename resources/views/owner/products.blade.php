@@ -158,7 +158,7 @@
             <h3 class="text-xl font-black text-white mt-0.5">Tambah Produk F&B / Miras Baru</h3>
         </div>
 
-        <form method="POST" action="{{ route('owner.products.store') }}" class="space-y-4">
+        <form method="POST" action="{{ route('owner.products.store') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Nama Produk *</label>
@@ -221,7 +221,7 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Gambar Produk (Upload ke Cloudinary)</label>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Gambar Produk (Upload atau URL)</label>
                 <div class="cloudinary-uploader space-y-2"
                     data-cloud-name="{{ config('services.cloudinary.cloud_name') }}"
                     data-upload-preset="{{ config('services.cloudinary.upload_preset') }}"
@@ -229,11 +229,12 @@
                     data-preview="add_image_preview"
                     data-status="add_image_status"
                     data-submit-btn="add_product_submit">
-                    <input type="hidden" name="image" id="add_image" value="">
-                    <input type="file" accept="image/*"
+                    <input type="file" name="image_file" accept="image/*"
                         class="cloudinary-file-input w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600/30 file:text-purple-300 hover:file:bg-purple-600/50 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                    <input type="url" name="image" id="add_image" value="" placeholder="Atau masukkan URL gambar (https://...)"
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
                     <div class="flex items-center gap-3">
-                        <img id="add_image_preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-cover border border-slate-700">
+                        <img id="add_image_preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-contain bg-white p-1 border border-slate-700">
                         <span id="add_image_status" class="text-[11px] text-slate-400"></span>
                     </div>
                 </div>
@@ -266,7 +267,7 @@
             <h3 class="text-xl font-black text-white mt-0.5">Perbarui Data Produk</h3>
         </div>
 
-        <form method="POST" id="editProductForm" class="space-y-4">
+        <form method="POST" id="editProductForm" enctype="multipart/form-data" class="space-y-4">
             @csrf
             @method('PUT')
 
@@ -331,7 +332,7 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Gambar Produk (Upload ke Cloudinary)</label>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Gambar Produk (Upload atau URL)</label>
                 <div class="cloudinary-uploader space-y-2"
                     data-cloud-name="{{ config('services.cloudinary.cloud_name') }}"
                     data-upload-preset="{{ config('services.cloudinary.upload_preset') }}"
@@ -339,11 +340,12 @@
                     data-preview="edit_image_preview"
                     data-status="edit_image_status"
                     data-submit-btn="edit_product_submit">
-                    <input type="hidden" name="image" id="edit_image" value="">
-                    <input type="file" accept="image/*" id="edit_image_file"
+                    <input type="file" name="image_file" accept="image/*" id="edit_image_file"
                         class="cloudinary-file-input w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
+                    <input type="url" name="image" id="edit_image" value="" placeholder="Atau masukkan URL gambar (https://...)"
+                        class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
                     <div class="flex items-center gap-3">
-                        <img id="edit_image_preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-cover border border-slate-700">
+                        <img id="edit_image_preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-contain bg-white p-1 border border-slate-700">
                         <span id="edit_image_status" class="text-[11px] text-slate-400"></span>
                     </div>
                 </div>
@@ -382,13 +384,13 @@
         document.getElementById('edit_stock').value = prod.stock;
         document.getElementById('edit_min_stock').value = prod.min_stock;
         document.getElementById('edit_alcohol_content').value = prod.alcohol_content || '';
-        document.getElementById('edit_image').value = prod.image || '';
+        document.getElementById('edit_image').value = (prod.image && (prod.image.startsWith('http://') || prod.image.startsWith('https://'))) ? prod.image : '';
         document.getElementById('edit_image_file').value = '';
         document.getElementById('edit_image_status').textContent = '';
 
         const editPreview = document.getElementById('edit_image_preview');
         if (prod.image) {
-            editPreview.src = (prod.image.startsWith('http://') || prod.image.startsWith('https://'))
+            editPreview.src = (prod.image.startsWith('data:image') || prod.image.startsWith('http://') || prod.image.startsWith('https://') || prod.image.startsWith('/'))
                 ? prod.image
                 : '/' + prod.image.replace(/^\/+/, '');
             editPreview.classList.remove('hidden');
@@ -430,8 +432,14 @@
             }
 
             if (!cloudName || !uploadPreset) {
-                statusEl.textContent = 'Konfigurasi Cloudinary belum diisi.';
-                statusEl.className = 'text-[11px] text-rose-400';
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+                statusEl.textContent = 'Siap diunggah saat Simpan';
+                statusEl.className = 'text-[11px] text-emerald-400';
                 return;
             }
 

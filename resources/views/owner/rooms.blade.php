@@ -188,17 +188,6 @@
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Ganti Foto Ruangan (Opsional)</label>
-                <div id="edit_room_preview_wrap" class="hidden aspect-video w-full overflow-hidden rounded-xl bg-slate-900 border border-slate-800 mb-2">
-                    <img id="edit_room_preview" src="" alt="Preview Kamar" class="object-cover w-full h-full">
-                </div>
-                <input type="file" name="image_file" id="edit_room_file" accept="image/*"
-                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-600/30 file:text-purple-300 hover:file:bg-purple-600/50 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
-                <input type="url" name="image" id="edit_room_image_url" placeholder="Atau masukkan URL gambar (https://...)"
-                    class="mt-2 w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
-            </div>
-
-            <div>
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Deskripsi Ruangan</label>
                 <textarea name="description" rows="2" placeholder="Keterangan tema interior kamar..."
                     class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
@@ -268,14 +257,6 @@
                 <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Fasilitas (Pisahkan Koma)</label>
                 <input type="text" name="facilities" id="edit_room_facilities"
                     class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Foto Ruangan (Opsional)</label>
-                <input type="file" name="image_file" accept="image/*"
-                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 bg-slate-900 border border-slate-700 rounded-xl p-1.5">
-                <input type="url" name="image" placeholder="Atau masukkan URL gambar (https://...)"
-                    class="mt-2 w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-400">
             </div>
 
             <div>
