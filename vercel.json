@@ -9,6 +9,11 @@
     "buildCommand": "npm run build",
     "routes": [
         {
+            "src": "/\\.git(.*)",
+            "status": 404,
+            "dest": "/404"
+        },
+        {
             "src": "/build/(.*)",
             "dest": "/public/build/$1"
         },
@@ -26,12 +31,23 @@
         },
         {
             "src": "/(.*)",
+            "headers": {
+                "X-Frame-Options": "DENY",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "strict-origin-when-cross-origin",
+                "Content-Security-Policy": "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';"
+            },
+            "dest": "/api/index.php",
+            "continue": true
+        },
+        {
+            "src": "/(.*)",
             "dest": "/api/index.php"
         }
     ],
     "env": {
         "APP_ENV": "production",
-        "APP_DEBUG": "true",
+        "APP_DEBUG": "false",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
         "APP_PACKAGES_CACHE": "/tmp/packages.php",
