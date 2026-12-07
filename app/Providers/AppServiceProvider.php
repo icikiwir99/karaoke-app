@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // FIX: link dan action form memakai https selain di lokal (Vercel ada di belakang proxy)
+        if (! $this->app->environment('local')) {
+            URL::forceScheme('https');
+        }
     }
 }
