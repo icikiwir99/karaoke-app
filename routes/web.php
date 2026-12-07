@@ -94,6 +94,7 @@ Route::prefix('owner')->name('owner.')->middleware(['role:owner'])->group(functi
     // Master Data Packages (Bundling)
     Route::get('/packages', [OwnerController::class, 'packages'])->name('packages');
     Route::post('/packages', [OwnerController::class, 'storePackage'])->name('packages.store');
+    Route::put('/packages/{id}', [OwnerController::class, 'updatePackage'])->name('packages.update');
     Route::delete('/packages/{id}', [OwnerController::class, 'deletePackage'])->name('packages.delete');
 
     // Companions (LC) Master & Performance Report

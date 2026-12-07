@@ -390,7 +390,7 @@ class OwnerController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'room_type' => 'required|in:small,medium,large,vip',
+            'room_type' => 'required|in:medium,large,vip',
             'room_hours' => 'required|integer|min:1',
             'include_lc_qty' => 'required|integer|min:0',
             'include_lc_hours' => 'required|integer|min:0',
@@ -398,7 +398,7 @@ class OwnerController extends Controller
             'description' => 'nullable|string',
             'items' => 'nullable|array',
             'items.*.product_id' => 'exists:products,id',
-            'items.*.quantity' => 'integer|min:1',
+            'items.*.quantity' => 'nullable|integer|min:0',
         ]);
 
         DB::transaction(function () use ($validated) {
@@ -414,11 +414,11 @@ class OwnerController extends Controller
 
             if (!empty($validated['items'])) {
                 foreach ($validated['items'] as $item) {
-                    if (!empty($item['product_id']) && !empty($item['quantity'])) {
+                    if (!empty($item['product_id']) && !empty($item['quantity']) && (int) $item['quantity'] > 0) {
                         PackageItem::create([
                             'package_id' => $package->id,
                             'product_id' => $item['product_id'],
-                            'quantity' => $item['quantity'],
+                            'quantity' => (int) $item['quantity'],
                         ]);
                     }
                 }
@@ -426,6 +426,51 @@ class OwnerController extends Controller
         });
 
         return back()->with('success', 'Paket Bundling berhasil dibuat!');
+    }
+
+    public function updatePackage(Request $request, $id)
+    {
+        $package = Package::findOrFail($id);
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'room_type' => 'required|in:medium,large,vip',
+            'room_hours' => 'required|integer|min:1',
+            'include_lc_qty' => 'required|integer|min:0',
+            'include_lc_hours' => 'required|integer|min:0',
+            'price' => 'required|numeric|min:0',
+            'description' => 'nullable|string',
+            'items' => 'nullable|array',
+            'items.*.product_id' => 'exists:products,id',
+            'items.*.quantity' => 'nullable|integer|min:0',
+        ]);
+
+        DB::transaction(function () use ($package, $validated) {
+            $package->update([
+                'name' => $validated['name'],
+                'room_type' => $validated['room_type'],
+                'room_hours' => $validated['room_hours'],
+                'include_lc_qty' => $validated['include_lc_qty'],
+                'include_lc_hours' => $validated['include_lc_hours'],
+                'price' => $validated['price'],
+                'description' => $validated['description'] ?? null,
+            ]);
+
+            $package->items()->delete();
+
+            if (!empty($validated['items'])) {
+                foreach ($validated['items'] as $item) {
+                    if (!empty($item['product_id']) && !empty($item['quantity']) && (int) $item['quantity'] > 0) {
+                        PackageItem::create([
+                            'package_id' => $package->id,
+                            'product_id' => $item['product_id'],
+                            'quantity' => (int) $item['quantity'],
+                        ]);
+                    }
+                }
+            }
+        });
+
+        return back()->with('success', "Paket {$package->name} berhasil diperbarui!");
     }
 
     public function deletePackage($id)
