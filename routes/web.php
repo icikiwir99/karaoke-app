@@ -19,14 +19,20 @@ Route::get('/menu', [CustomerController::class, 'menu'])->name('customer.menu');
 Route::get('/song-finder', [CustomerController::class, 'songFinder'])->name('customer.songs');
 Route::get('/promos', [CustomerController::class, 'promos'])->name('customer.promos');
 Route::get('/reservation', [CustomerController::class, 'reservationForm'])->name('customer.reservation');
-Route::post('/reservation', [CustomerController::class, 'storeReservation'])->name('customer.reservation.store');
+Route::post('/reservation', [CustomerController::class, 'storeReservation'])
+    ->middleware('throttle:10,1')
+    ->name('customer.reservation.store');
 Route::get('/reservation/success/{id}', [CustomerController::class, 'reservationSuccess'])->name('customer.reservation.success');
 
 // Authentication
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1')
+    ->name('login.post');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware('throttle:5,1')
+    ->name('register.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Kasir / Operational Area (Protected by role:kasir - owner also has supervisor access)
@@ -103,4 +109,9 @@ Route::prefix('owner')->name('owner.')->middleware(['role:owner'])->group(functi
     // Financial Reports & Product Margins (Alcohol & F&B)
     Route::get('/reports', [OwnerController::class, 'reports'])->name('reports');
     Route::get('/reports/export-csv', [OwnerController::class, 'exportCsv'])->name('reports.exportCsv');
+});
+
+// Fallback 404 untuk mencegah false positive 200 OK pada path acak / sensitif
+Route::fallback(function () {
+    abort(404);
 });
