@@ -271,9 +271,9 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">Kontak & Lokasi</h4>
-                    <p class="text-sm text-slate-400 mb-2"><i class="fa-solid fa-location-dot text-purple-400 mr-2"></i> Jl. Boulevard Utama No. 88, Golden City Area</p>
+                    <p class="text-sm text-slate-400 mb-2"><i class="fa-solid fa-location-dot text-purple-400 mr-2"></i> Jl. Lintas Sumatera No.20, Sukajadi, Sumatera Selatan</p>
                     <p class="text-sm text-slate-400 mb-2"><i class="fa-solid fa-clock text-purple-400 mr-2"></i> Buka Setiap Hari: 13.00 - 03.00 WIB</p>
-                    <p class="text-sm text-slate-400"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> WhatsApp: +62 812-3456-7890</p>
+                    <p class="text-sm text-slate-400"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> WhatsApp: +62 812-7424-1875</p>
                 </div>
             </div>
             <div class="border-t border-slate-800/60 pt-6 text-center text-xs text-slate-500">

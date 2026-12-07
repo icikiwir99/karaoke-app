@@ -55,8 +55,8 @@
         <div class="text-center pb-3 border-b border-dashed border-gray-400">
             <h1 class="text-base font-extrabold tracking-wider uppercase">HY KAROKE AND LOUNGE</h1>
             <p class="text-[10px] tracking-widest font-bold uppercase">& EXECUTIVE LOUNGE</p>
-            <p class="text-[9px] text-gray-700 mt-1">Jl. Boulevard Utama No. 88, Golden City</p>
-            <p class="text-[9px] text-gray-700">Telp / WA: 0812-3456-7890</p>
+            <p class="text-[9px] text-gray-700 mt-1">Jl. Lintas Sumatera No.20, Sukajadi, Sumatera Selatan</p>
+            <p class="text-[9px] text-gray-700">Telp / WA: 0812-7424-1875</p>
         </div>
 
         <!-- Transaction Meta -->
