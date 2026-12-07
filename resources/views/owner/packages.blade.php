@@ -218,8 +218,10 @@
 
             <div>
                 <label class="block text-xs font-semibold text-amber-400 uppercase mb-1">Total Harga Paket (Rp) *</label>
-                <input type="number" name="price" id="edit_pkg_price" required min="0" step="10000"
-                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-400">
+                <div class="price-stepper-wrap">
+                    <input type="number" data-stepper name="price" id="edit_pkg_price" required min="0" step="10000"
+                        class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-400">
+                </div>
             </div>
 
             <div>
@@ -253,6 +255,10 @@
     </div>
 </div>
 
+<style>
+    .price-stepper-wrap .qty-stepper { display: flex; width: 100%; }
+    .price-stepper-wrap .qty-stepper > input { width: auto !important; flex: 1 1 0%; padding: 0.45rem 0.75rem !important; }
+</style>
 <script>
     function openModal(id) {
         document.getElementById(id).classList.remove('hidden');
@@ -277,7 +283,9 @@
         roomHoursEl.value = pkg.room_hours ?? 1;
         lcQtyEl.value = pkg.include_lc_qty ?? 0;
         lcHoursEl.value = pkg.include_lc_hours ?? 0;
-        document.getElementById('edit_pkg_price').value = pkg.price ?? 0;
+        const priceEl = document.getElementById('edit_pkg_price');
+        priceEl.value = Math.round(pkg.price ?? 0);
+        priceEl.dispatchEvent(new Event('input'));
         document.getElementById('edit_pkg_description').value = pkg.description || '';
 
         refreshElStepper(roomHoursEl);
