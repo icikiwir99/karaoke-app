@@ -49,7 +49,11 @@
                         </span>
                         <input type="password" id="password" name="password" required
                             placeholder="Masukkan password Anda"
-                            class="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500">
+                            class="w-full pl-10 pr-10 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500">
+                        <button type="button" onclick="togglePassword('password', this)" aria-label="Tampilkan atau sembunyikan password"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-purple-400 transition-colors">
+                            <i class="fa-solid fa-eye text-sm"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -104,6 +108,16 @@
     function fillLogin(user, pass) {
         document.getElementById('username').value = user;
         document.getElementById('password').value = pass;
+    }
+
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon = btn.querySelector('i');
+        if (!input || !icon) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.classList.toggle('fa-eye', !isHidden);
+        icon.classList.toggle('fa-eye-slash', isHidden);
     }
 </script>
 @endsection

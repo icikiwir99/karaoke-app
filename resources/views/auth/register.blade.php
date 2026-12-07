@@ -56,15 +56,27 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
-                        <input type="password" id="password" name="password" required
-                            placeholder="Min. 6 digit"
-                            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-purple-500">
+                        <div class="relative">
+                            <input type="password" id="password" name="password" required
+                                placeholder="Min. 6 digit"
+                                class="w-full pl-3.5 pr-10 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-purple-500">
+                            <button type="button" onclick="togglePassword('password', this)" aria-label="Tampilkan atau sembunyikan password"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-purple-400 transition-colors">
+                                <i class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
                     </div>
                     <div>
                         <label for="password_confirmation" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Ulangi Password</label>
-                        <input type="password" id="password_confirmation" name="password_confirmation" required
-                            placeholder="Konfirmasi"
-                            class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-purple-500">
+                        <div class="relative">
+                            <input type="password" id="password_confirmation" name="password_confirmation" required
+                                placeholder="Konfirmasi"
+                                class="w-full pl-3.5 pr-10 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-purple-500">
+                            <button type="button" onclick="togglePassword('password_confirmation', this)" aria-label="Tampilkan atau sembunyikan konfirmasi password"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-purple-400 transition-colors">
+                                <i class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -80,5 +92,17 @@
         </div>
     </div>
 </div>
+
+<script>
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon = btn.querySelector('i');
+        if (!input || !icon) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.classList.toggle('fa-eye', !isHidden);
+        icon.classList.toggle('fa-eye-slash', isHidden);
+    }
+</script>
 @endsection
 
