@@ -8,7 +8,7 @@
         <!-- Brand Header -->
         <div class="text-center mb-8">
             <img src="{{ asset('images/logo.png') }}?v=2" alt="HY Karaoke Logo" class="w-16 h-16 rounded-2xl object-contain mx-auto mb-4 border border-amber-400/40 shadow-xl shadow-amber-500/20">
-            <h2 class="text-2xl font-black text-white tracking-tight">PORTAL AKSES MASUK</h2>
+            <h2 class="text-2xl font-black text-white tracking-tight">PORTAL  AKSES  MASUK</h2>
             <p class="text-xs text-slate-400 mt-1">Sistem Otentikasi Role-Based Access Control (RBAC)</p>
         </div>
 
