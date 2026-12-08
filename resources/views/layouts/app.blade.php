@@ -128,12 +128,18 @@
                 </div>
 
                 <!-- Action Button & Auth -->
-                <div class="hidden md:flex items-center space-x-3">
+                <div class="hidden md:flex items-center space-x-2.5">
                     <a href="{{ route('customer.reservation') }}" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-purple-600/25 transition-all hover:scale-[1.02] border border-purple-400/30">
                         <i class="fa-solid fa-calendar-check mr-2"></i> Reservasi Online
+                        @guest
+                            <span class="ml-2 px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 text-[9px] font-bold uppercase tracking-wider border border-amber-400/30">Login</span>
+                        @endguest
                     </a>
 
                     @auth
+                        <a href="{{ route('customer.myReservations') }}" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold transition-all {{ request()->routeIs('customer.myReservations') ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200' }}">
+                            <i class="fa-solid fa-receipt mr-1.5 text-amber-400"></i> Reservasi Saya
+                        </a>
                         <div class="relative group">
                             <button class="flex items-center space-x-2 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-2 rounded-xl text-sm transition-all">
                                 <span class="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center text-xs font-bold uppercase">
@@ -143,6 +149,9 @@
                                 <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
                             </button>
                             <div class="absolute right-0 mt-2 w-48 bg-[#0f172a] border border-slate-800 rounded-xl shadow-2xl py-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                                <a href="{{ route('customer.myReservations') }}" class="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-800">
+                                    <i class="fa-solid fa-receipt mr-2 text-amber-400"></i> Reservasi Saya
+                                </a>
                                 @if(auth()->user()->isOwner())
                                     <a href="{{ route('owner.dashboard') }}" class="block px-4 py-2 text-sm text-amber-400 hover:bg-slate-800 font-semibold">
                                         <i class="fa-solid fa-crown mr-2"></i> Area Owner
@@ -162,8 +171,14 @@
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-sm font-medium transition-all">
-                            <i class="fa-solid fa-user-lock mr-2 text-xs text-purple-400"></i> Login Pegawai
+                        <a href="{{ route('login') }}" class="inline-flex items-center px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs font-semibold transition-all">
+                            <i class="fa-solid fa-right-to-bracket mr-1.5 text-amber-400"></i> Masuk
+                        </a>
+                        <a href="{{ route('register') }}" class="inline-flex items-center px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition-all">
+                            <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar
+                        </a>
+                        <a href="{{ route('login') }}" class="inline-flex items-center px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium transition-all" title="Portal Login Kasir & Owner">
+                            <i class="fa-solid fa-user-lock mr-1.5 text-purple-400"></i> Pegawai
                         </a>
                     @endauth
                 </div>
@@ -189,6 +204,9 @@
             <a href="{{ route('customer.promos') }}" class="block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-slate-800">Promo & Aturan</a>
             <div class="pt-2 border-t border-slate-800">
                 @auth
+                    <a href="{{ route('customer.myReservations') }}" class="block px-3 py-2 rounded-md text-base font-semibold text-amber-300">
+                        <i class="fa-solid fa-receipt mr-1.5"></i> Reservasi Saya ({{ auth()->user()->name }})
+                    </a>
                     @if(auth()->user()->isOwner())
                         <a href="{{ route('owner.dashboard') }}" class="block px-3 py-2 rounded-md text-base font-semibold text-amber-400">Area Owner</a>
                     @endif
@@ -200,7 +218,9 @@
                         <button type="submit" class="w-full text-left px-3 py-2 text-rose-400">Logout</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="block px-3 py-2 text-slate-300">Login Pegawai / Member</a>
+                    <a href="{{ route('login') }}" class="block px-3 py-2 text-slate-200 font-semibold">Masuk Pelanggan</a>
+                    <a href="{{ route('register') }}" class="block px-3 py-2 text-amber-300 font-semibold">Daftar Pelanggan Baru</a>
+                    <a href="{{ route('login') }}" class="block px-3 py-2 text-slate-400 text-sm">Login Pegawai (Kasir / Owner)</a>
                 @endauth
             </div>
         </div>

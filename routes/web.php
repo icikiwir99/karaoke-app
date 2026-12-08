@@ -18,11 +18,16 @@ Route::get('/rooms', [CustomerController::class, 'rooms'])->name('customer.rooms
 Route::get('/menu', [CustomerController::class, 'menu'])->name('customer.menu');
 Route::get('/song-finder', [CustomerController::class, 'songFinder'])->name('customer.songs');
 Route::get('/promos', [CustomerController::class, 'promos'])->name('customer.promos');
-Route::get('/reservation', [CustomerController::class, 'reservationForm'])->name('customer.reservation');
-Route::post('/reservation', [CustomerController::class, 'storeReservation'])
-    ->middleware('throttle:10,1')
-    ->name('customer.reservation.store');
-Route::get('/reservation/success/{id}', [CustomerController::class, 'reservationSuccess'])->name('customer.reservation.success');
+
+// Customer Authenticated Area (Wajib Login untuk Reservasi & Riwayat)
+Route::middleware(['auth'])->group(function () {
+    Route::get('/reservation', [CustomerController::class, 'reservationForm'])->name('customer.reservation');
+    Route::post('/reservation', [CustomerController::class, 'storeReservation'])
+        ->middleware('throttle:10,1')
+        ->name('customer.reservation.store');
+    Route::get('/reservation/success/{id}', [CustomerController::class, 'reservationSuccess'])->name('customer.reservation.success');
+    Route::get('/my-reservations', [CustomerController::class, 'myReservations'])->name('customer.myReservations');
+});
 
 // Authentication
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

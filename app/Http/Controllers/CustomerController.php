@@ -174,6 +174,11 @@ class CustomerController extends Controller
                 $roomCharge, $lcCharge, $includeLc, $lcQty, $lcHours, $selectedCompanions,
                 $bookingCode, $request
             ) {
+                $user = Auth::user();
+                if ($user && empty($user->phone) && !empty($validated['customer_phone'])) {
+                    $user->update(['phone' => $validated['customer_phone']]);
+                }
+
                 $booking = Booking::create([
                     'booking_code' => $bookingCode,
                     'customer_name' => $validated['customer_name'],
@@ -264,9 +269,24 @@ class CustomerController extends Controller
     public function reservationSuccess($id)
     {
         $booking = Booking::with(['room', 'package', 'items.product', 'companions.companion'])->findOrFail($id);
+        $user = Auth::user();
+        if ($booking->user_id && $booking->user_id !== Auth::id() && !($user && ($user->isKasir() || $user->isOwner()))) {
+            abort(403);
+        }
+
         $adminPhone = config('services.whatsapp.cashier_number', '6281274241875');
         $whatsappUrl = $booking->generateWhatsAppUrl($adminPhone);
 
         return view('customer.reservation_success', compact('booking', 'whatsappUrl'));
+    }
+
+    public function myReservations()
+    {
+        $bookings = Booking::with(['room', 'package', 'items.product', 'companions.companion'])
+            ->where('user_id', Auth::id())
+            ->orderByDesc('created_at')
+            ->get();
+
+        return view('customer.my-reservations', compact('bookings'));
     }
 }

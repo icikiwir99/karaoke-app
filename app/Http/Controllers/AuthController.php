@@ -74,7 +74,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('customer.reservation')->with('success', 'Akun berhasil didaftarkan! Selamat datang di HY KAROKE AND LOUNGE.');
+        return redirect()->intended(route('customer.reservation'))->with('success', 'Akun berhasil didaftarkan! Selamat datang di HY KAROKE AND LOUNGE.');
     }
 
     public function logout(Request $request)
@@ -89,11 +89,11 @@ class AuthController extends Controller
     private function redirectBasedOnRole(User $user)
     {
         if ($user->isOwner()) {
-            return redirect()->route('owner.dashboard');
+            return redirect()->intended(route('owner.dashboard'));
         } elseif ($user->isKasir()) {
-            return redirect()->route('kasir.dashboard');
+            return redirect()->intended(route('kasir.dashboard'));
         } else {
-            return redirect()->route('home');
+            return redirect()->intended(route('customer.reservation'));
         }
     }
 }

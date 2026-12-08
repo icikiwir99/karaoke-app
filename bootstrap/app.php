@@ -15,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // FIX: percayai proxy Vercel agar Laravel tahu koneksi aslinya HTTPS
         $middleware->trustProxies(at: '*');
 
+        $middleware->redirectGuestsTo(function (Request $request) {
+            if (! $request->expectsJson()) {
+                session()->flash('error', 'Silakan masuk atau daftar akun pelanggan terlebih dahulu untuk melakukan reservasi kamar.');
+            }
+            return route('login');
+        });
+
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
