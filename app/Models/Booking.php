@@ -82,6 +82,28 @@ class Booking extends Model
         return 'Rp ' . number_format($this->total_estimated_price, 0, ',', '.');
     }
 
+    public function getStatusBadgeAttribute(): array
+    {
+        return match (strtolower((string) $this->status)) {
+            'confirmed', 'approved' => [
+                'label' => 'Dikonfirmasi',
+                'class' => 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            ],
+            'completed' => [
+                'label' => 'Selesai',
+                'class' => 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+            ],
+            'cancelled', 'rejected' => [
+                'label' => 'Dibatalkan',
+                'class' => 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+            ],
+            default => [
+                'label' => 'Menunggu Konfirmasi',
+                'class' => 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+            ],
+        };
+    }
+
     public function getPaymentMethodLabelAttribute(): string
     {
         $labels = [

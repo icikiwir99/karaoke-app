@@ -4,15 +4,20 @@
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    @php
+        $badge = $booking->status_badge;
+    @endphp
+
     <!-- Success Badge -->
     <div class="text-center mb-8">
         <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl mb-4 shadow-xl shadow-emerald-500/20 animate-bounce">
             <i class="fa-solid fa-check"></i>
         </div>
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">RESERVASI BERHASIL DISIMPAN</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">DETAIL &amp; STATUS RESERVASI</span>
         <h1 class="text-3xl font-black text-white mt-1">Terima Kasih, {{ $booking->customer_name }}!</h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-2">
-            Permintaan reservasi Anda telah tercatat di sistem kami dengan status <span class="text-amber-400 font-bold uppercase">Pending Confirmation</span>.
+            Permintaan reservasi Anda tercatat di sistem kami dengan status
+            <span class="font-bold uppercase px-2 py-0.5 rounded border {{ $badge['class'] }}">{{ $badge['label'] }}</span>.
         </p>
     </div>
 
@@ -26,9 +31,15 @@
             </div>
             <div class="text-right">
                 <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Status</span>
-                <span class="inline-block mt-0.5 px-2.5 py-1 rounded text-[11px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                    Menunggu Konfirmasi
-                </span>
+                <div class="mt-0.5 flex items-center justify-end gap-2">
+                    <span class="inline-block px-2.5 py-1 rounded text-[11px] font-extrabold uppercase border {{ $badge['class'] }}">
+                        {{ $badge['label'] }}
+                    </span>
+                    <button type="button" onclick="window.location.reload()" title="Refresh Status"
+                        class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] border border-slate-700 transition-colors">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -100,7 +111,11 @@
             <span>Konfirmasi / Hubungi Kasir via WhatsApp</span>
         </a>
 
-        <div class="flex items-center justify-center space-x-4 pt-2">
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a href="{{ route('customer.myReservations') }}" class="text-xs text-amber-400 hover:text-amber-300 font-semibold transition-colors">
+                <i class="fa-solid fa-receipt mr-1"></i> Reservasi Saya
+            </a>
+            <span class="text-slate-700">|</span>
             <a href="{{ route('home') }}" class="text-xs text-slate-400 hover:text-white transition-colors">
                 <i class="fa-solid fa-house mr-1"></i> Kembali ke Beranda
             </a>
@@ -111,5 +126,13 @@
         </div>
     </div>
 </div>
+
+@if($booking->status === 'pending')
+<script>
+    setTimeout(function() {
+        window.location.reload();
+    }, 12000);
+</script>
+@endif
 @endsection
 

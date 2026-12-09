@@ -13,10 +13,16 @@
             </p>
         </div>
 
-        <a href="{{ route('customer.reservation') }}"
-            class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-black shadow-lg shadow-purple-600/25 transition-all">
-            <i class="fa-solid fa-plus mr-2"></i> Buat Reservasi Baru
-        </a>
+        <div class="flex items-center gap-2.5">
+            <button type="button" onclick="window.location.reload()"
+                class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-all">
+                <i class="fa-solid fa-rotate-right mr-1.5 text-amber-400"></i> Refresh Status
+            </button>
+            <a href="{{ route('customer.reservation') }}"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-black shadow-lg shadow-purple-600/25 transition-all">
+                <i class="fa-solid fa-plus mr-2"></i> Buat Reservasi Baru
+            </a>
+        </div>
     </div>
 
     @if($bookings->isEmpty())
@@ -37,12 +43,7 @@
         <div class="space-y-4">
             @foreach($bookings as $booking)
                 @php
-                    $statusBadge = match($booking->status) {
-                        'confirmed' => ['label' => 'Dikonfirmasi', 'class' => 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'],
-                        'completed' => ['label' => 'Selesai', 'class' => 'bg-blue-500/20 text-blue-300 border-blue-500/40'],
-                        'cancelled' => ['label' => 'Dibatalkan', 'class' => 'bg-rose-500/20 text-rose-300 border-rose-500/40'],
-                        default => ['label' => 'Menunggu Konfirmasi', 'class' => 'bg-amber-500/20 text-amber-300 border-amber-500/40'],
-                    };
+                    $statusBadge = $booking->status_badge;
                 @endphp
                 <div class="bg-[#0c1222] border border-slate-800 hover:border-purple-500/40 rounded-2xl p-6 shadow-xl transition-all">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
@@ -111,4 +112,12 @@
         </div>
     @endif
 </div>
+
+@if($bookings->contains('status', 'pending'))
+<script>
+    setTimeout(function() {
+        window.location.reload();
+    }, 12000);
+</script>
+@endif
 @endsection
