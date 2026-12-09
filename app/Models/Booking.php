@@ -47,6 +47,29 @@ class Booking extends Model
         'whatsapp_sent' => 'boolean',
     ];
 
+    protected static function booted(): void
+    {
+        static::updating(function (Booking $booking) {
+            if ($booking->isDirty('total_estimated_price')) {
+                $version = \Illuminate\Support\Facades\DB::selectOne('SELECT VERSION() as v')->v ?? '';
+                if (stripos($version, 'TiDB') !== false || !in_array(\Illuminate\Support\Facades\DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+                    $old = (float) $booking->getOriginal('total_estimated_price');
+                    $new = (float) $booking->total_estimated_price;
+                    DbAuditLog::create([
+                        'table_name' => 'bookings',
+                        'record_id' => $booking->id,
+                        'event_type' => 'UPDATE',
+                        'risk_level' => $new < $old ? 'CRITICAL' : 'WARNING',
+                        'reason' => 'Perubahan Total Reservasi (' . $booking->booking_code . '): berubah dari Rp ' . number_format($old, 0, ',', '.') . ' menjadi Rp ' . number_format($new, 0, ',', '.'),
+                        'old_price' => $old,
+                        'new_price' => $new,
+                        'created_at' => now(),
+                    ]);
+                }
+            }
+        });
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

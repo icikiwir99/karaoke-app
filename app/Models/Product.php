@@ -31,6 +31,36 @@ class Product extends Model
         'is_active' => 'boolean',
     ];
 
+    protected static function booted(): void
+    {
+        static::updating(function (Product $product) {
+            if ((float) $product->selling_price < 0) {
+                throw new \RuntimeException('DATABASE ERROR: Harga item tidak boleh bernilai negatif!');
+            }
+
+            if ($product->isDirty('selling_price')) {
+                $version = \Illuminate\Support\Facades\DB::selectOne('SELECT VERSION() as v')->v ?? '';
+                if (stripos($version, 'TiDB') !== false || !in_array(\Illuminate\Support\Facades\DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+                    $old = (float) $product->getOriginal('selling_price');
+                    $new = (float) $product->selling_price;
+                    $isDrop = $new < $old;
+                    DbAuditLog::create([
+                        'table_name' => 'products',
+                        'record_id' => $product->id,
+                        'event_type' => 'UPDATE',
+                        'risk_level' => $isDrop ? 'CRITICAL' : 'WARNING',
+                        'reason' => $isDrop
+                            ? 'Peringatan Potensi Rugi: Harga "' . $product->name . '" diturunkan dari Rp ' . number_format($old, 0, ',', '.') . ' menjadi Rp ' . number_format($new, 0, ',', '.')
+                            : 'Perubahan Harga Normal: Harga "' . $product->name . '" dinaikkan dari Rp ' . number_format($old, 0, ',', '.') . ' menjadi Rp ' . number_format($new, 0, ',', '.'),
+                        'old_price' => $old,
+                        'new_price' => $new,
+                        'created_at' => now(),
+                    ]);
+                }
+            }
+        });
+    }
+
     public function packageItems()
     {
         return $this->hasMany(PackageItem::class);

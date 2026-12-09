@@ -191,6 +191,52 @@
             </div>
         </div>
     </div>
+    <!-- Peringatan Keamanan & Perubahan Harga (Audit Sistem) -->
+    <div class="bg-[#0c1222] border border-slate-800 rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h3 class="text-base font-bold text-white flex items-center">
+                    <i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>
+                    Peringatan Keamanan &amp; Perubahan Harga (Audit Sistem)
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Catatan otomatis sistem database saat terjadi perubahan harga menu atau total transaksi.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300 uppercase">
+                5 Catatan Terbaru
+            </span>
+        </div>
+
+        @if(isset($recentAuditLogs) && $recentAuditLogs->isNotEmpty())
+            <div class="space-y-2.5">
+                @foreach($recentAuditLogs as $log)
+                    @php
+                        $isCritical = strtoupper((string) $log->risk_level) === 'CRITICAL';
+                    @endphp
+                    <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3 {{ $isCritical ? 'bg-rose-950/30 border-rose-500/40' : 'bg-amber-950/20 border-amber-500/30' }}">
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 {{ $isCritical ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400' }}">
+                                <i class="fa-solid {{ $isCritical ? 'fa-triangle-exclamation' : 'fa-circle-exclamation' }}"></i>
+                            </span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase {{ $isCritical ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40' }}">
+                                        {{ $isCritical ? 'Risiko Tinggi' : 'Peringatan' }}
+                                    </span>
+                                    <span class="text-[11px] text-slate-400">{{ $log->created_at ? $log->created_at->format('d M Y, H:i') : '-' }} WIB</span>
+                                </div>
+                                <p class="text-xs text-slate-200 mt-1 leading-relaxed">{{ $log->reason }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 text-center text-xs text-slate-400">
+                <i class="fa-solid fa-circle-check text-emerald-400 text-lg block mb-1.5"></i>
+                Belum ada catatan perubahan harga atau anomali transaksi. Sistem dalam kondisi aman.
+            </div>
+        @endif
+    </div>
 </div>
 
 @push('scripts')

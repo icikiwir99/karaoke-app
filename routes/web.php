@@ -117,6 +117,11 @@ Route::prefix('owner')->name('owner.')->middleware(['role:owner'])->group(functi
     Route::get('/reports/export-csv', [OwnerController::class, 'exportCsv'])->name('reports.exportCsv');
 });
 
+// Developer Hidden Test Route (hanya role owner)
+Route::get('/dev/trigger-error', function () {
+    throw new \Exception('Simulasi Error Sistem Aplikasi Karaoke untuk Pengujian Log');
+})->middleware(['auth', 'role:owner'])->name('dev.triggerError');
+
 // Fallback 404 untuk mencegah false positive 200 OK pada path acak / sensitif
 Route::fallback(function () {
     abort(404);

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Companion;
+use App\Models\DbAuditLog;
 use App\Models\Package;
 use App\Models\PackageItem;
 use App\Models\Product;
@@ -134,11 +135,18 @@ class OwnerController extends Controller
             ->take(5)
             ->get();
 
+        // 7. Database Audit Logs (Client-friendly price/security alerts)
+        $recentAuditLogs = DbAuditLog::orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->take(5)
+            ->get();
+
         return view('owner.dashboard', compact(
             'totalRevenue', 'thisMonthRevenue', 'todayRevenue',
             'totalTransactions', 'totalRooms', 'occupiedRooms',
             'lowStockProducts', 'hoursLabels', 'hoursData',
-            'roomStats', 'dailyDates', 'dailyRevenues', 'topAlcoholMargin'
+            'roomStats', 'dailyDates', 'dailyRevenues', 'topAlcoholMargin',
+            'recentAuditLogs'
         ));
     }
 
